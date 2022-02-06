@@ -1,3 +1,13 @@
+
+Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...). Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower (master/slave). If you have meters connected, the meter ID can overlap an inverter Device ID because they're on different RS485 busses (the SolarEdge meter ships with default ID 2).
+
+You can configure the starting inverter address with the "Inverter Modbus Address (Device ID)" option when setting up the integration. This will be the starting device address if "Number of Inverters" is greater than 1. For example, if you configure the Device ID to 4 and Number of Inverters to 3, then your inverters will be addressed as IDs 4, 5, 6 with optional meters connected to ID 4. The default is 1, which will address additional inverters as 2, 3, 4, etc.
+
+If you only have one inverter, leave "Number of Inverters" set to the default of 1.
+
+If you are using meters 1-3, the meters must be connected to the same device configured in "Inverter Modbus Address (Device ID)". A future version of this integration will allow this to be configured separately.
+
+## Additional Inverters
 Make sure the Device ID of your second (or third, forth, etc. ) inverter is set correctly on the RS485 connection. Each inverter on the bus must have a unique Device ID. If your Leader/Master inverter is Device ID 1, then the Follower/Slave inverters must start with Device ID 2 and increase by one.
 
 ![Screenshot_20220206-074745_Chrome](https://user-images.githubusercontent.com/48533968/152689438-9b742842-e5b2-4c36-a4f2-a61bd41d07a1.png) ![Screenshot_20220206-074750_Chrome](https://user-images.githubusercontent.com/48533968/152689441-d1cd15ad-e4ed-4f87-a7f1-66a2c02b3fba.png) ![Screenshot_20220206-074756_Chrome](https://user-images.githubusercontent.com/48533968/152689442-c3f5157e-f5df-44ce-8096-cff294758d46.png)
