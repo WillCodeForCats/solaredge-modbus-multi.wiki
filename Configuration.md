@@ -3,6 +3,10 @@
 2. Connect to the inverter access point like you would for a normal network. The WiFi password is published at the right side of the inverter, OR scan the QR code on the side of your inverter.
 3. Open up a browser and go to http://172.16.0.1 > Site Communication. From this page you can enable Modbus/TCP.
 
+This only needs to be done on the Leader (Master) inverter with the IP (network) connection.
+
+Note: there have been reports that newer firmware versions block Modbus/TCP over wireless connections. You may need to contact SolarEdge to downgrade firmware if this is the case, or use the wired Ethernet port on your inverter. SInce the developer of this integartion does not have any wireless connections, they can't verify this firshand.
+
 ## Inverter Configuration
 Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...). Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower (master/slave). If you have meters connected, the meter ID can overlap an inverter Device ID because they're on different RS485 busses (the SolarEdge meter ships with default ID 2).
 
