@@ -5,16 +5,17 @@ A Home Assistant integration for SolarEdge inverters. Connects locally using Mod
 This integration is ideal for multiple inverter installations where you have a single Leader (Master) inverter connected to the network, with one or more Follower (Slave) inverters connected using the RS485 bus. This integration also supports up to three meters connected to the first inverter.
 
 ## Major Features
-* Multiple Inverter Support
-* Single Inverter Support
-* Supports up to 3 Meters
+* Inverter support for 1 to 32 SolarEdge inverters.
+* Meter support for 1 to 3 meters (first inverter only).
+* Connects using Modbus/TCP - no cloud dependencies.
 
 ## Minor Features
-* Inverter information sensors
-* Meter information sensors
-* "Description" attributes on status sensors
-* Configuration (config flow) rewrite so it's user friendly
-* Configuration option for inverter modbus address (Device ID)
+* Inverter information, status, and error sensors.
+* Meter information, status, and error sensors.
+* Custom polling frequency between 10 to 86400 seconds.
+* "Description" attributes on status sensors.
+* User friendly configuration through Config Flow.
+* Configuration option for inverter modbus address (Device ID).
 
 ## Other Things
 * Requires Home Assistant 2021.12.0 and newer (no backwards compatibility)
