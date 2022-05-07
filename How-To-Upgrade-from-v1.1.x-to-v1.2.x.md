@@ -17,8 +17,12 @@ Due to a beginner's mistake by not renaming this integration from the one it was
 
 **If you installed manually:**
 
-1) Delete the `solaredge_modbus` folder from `config/custom_components`
-2) Copy the `solaredge_modbus_multi` folder into `config/custom_components`
-3) Restart Home Assistant
-4) Delete the old configuration - it will show as "Not loaded" in your integrations.
-4) Add the integration in Home Assistant (Configuration -> Devices & Services) and configure it.
+1. Delete the `solaredge_modbus` folder from `config/custom_components`
+
+2. Copy the `solaredge_modbus_multi` folder into `config/custom_components`
+
+3. Restart Home Assistant
+
+4. Delete the old configuration - it will show as "Not loaded" in your integrations.
+
+5. Add the integration in Home Assistant (Configuration -> Devices & Services) and configure it.
