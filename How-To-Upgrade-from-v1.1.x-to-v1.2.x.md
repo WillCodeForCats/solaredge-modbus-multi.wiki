@@ -1,0 +1,1 @@
+# How To Upgrade from v1.1.x to v1.2.x
