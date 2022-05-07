@@ -1,3 +1,5 @@
+**_WORK IN PROGRESS - STEPS HAVE NOT BEEN FULLY TESTED_**
+
 Due to a beginner's mistake by not renaming this integration from the one it was based on, starting with release version 1.2.0 the directory name and domain are changing to `solaredge_modbus_multi`. This will require some manual steps to complete the change.
 
 Before upgrading to v1.2.0 follow these steps:
