@@ -12,8 +12,9 @@ Due to a beginner's mistake by not renaming this integration from the one it was
 
 4. Delete the old configuration - it will show as "Not loaded" in your integrations.
 
-5. Add the integration in Home Assistant (Configuration -> Devices & Services) and configure it.
+    _Note: If you don't delete the old configuration first, entity names that already exist will get a suffix like `_2`._
 
+5. Add the integration in Home Assistant (Configuration -> Devices & Services) and configure it.
 
 **If you installed manually:**
 
@@ -24,5 +25,7 @@ Due to a beginner's mistake by not renaming this integration from the one it was
 3. Restart Home Assistant
 
 4. Delete the old configuration - it will show as "Not loaded" in your integrations.
+
+    _Note: If you don't delete the old configuration first, entity names that already exist will get a suffix like `_2`._
 
 5. Add the integration in Home Assistant (Configuration -> Devices & Services) and configure it.
