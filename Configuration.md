@@ -27,3 +27,11 @@ Make sure the Device ID of your second (or third, forth, etc. ) inverter is set 
 If the Device ID is not set correctly the inverters can still report data to SolarEdge, but will not work with Modbus/TCP or this integration.
 
 Depending on the firmware version of your inverter it may read Master or Leader for the first inverter, and Slave or Follower for additional inverters.
+
+## Integration Configuration Options
+After setting up the integration, you can change the polling frequency (default 60 seconds) by clicking on the "configure" button on your integrations panel:
+
+<img width="318" alt="Screen Shot 2022-05-19 at 9 28 44 AM" src="https://user-images.githubusercontent.com/48533968/169351053-a9d83b18-8006-4330-b0a9-7350c8c2be52.png">
+
+<img width="426" alt="Screen Shot 2022-05-19 at 9 31 33 AM" src="https://user-images.githubusercontent.com/48533968/169351556-ae397da3-5a7d-4532-ae48-a5e81c5b647c.png">
+
