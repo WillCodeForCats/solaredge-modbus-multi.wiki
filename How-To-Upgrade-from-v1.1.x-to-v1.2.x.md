@@ -1,6 +1,8 @@
 Due to a beginner's mistake by not renaming this integration from the one it was based on, starting with release version 1.2.0 the directory name and domain are changing to `solaredge_modbus_multi`. This will require some manual steps to upgrade from any 1.1.x version.
 
-**Although we did not see any lost entity history when following these instructions, be aware that loss of entity history is possible.**
+This is a one way update: you will not be able to downgrade to any v1.1.x version!
+
+**We did not see any lost entity history when following these instructions, however, be aware that loss of entity history is possible.** 
 
 Depending on how you installed the integration do one of the following:
 
