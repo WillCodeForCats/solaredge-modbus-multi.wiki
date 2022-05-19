@@ -6,13 +6,11 @@ Depending on how you installed the integration do one of the following:
 
 **If you installed through HACS:**
 
-1. Manually delete the `solaredge_modbus` folder from `config/custom_components`
-
-    _HACS may not be able to update, re-download, or remove due the name changes._
+1. Manually rename the `solaredge_modbus` folder in `config/custom_components` to `solaredge_modbus_multi`
 
 2. Restart Home Assistant
 
-3. Install "SolarEdge Modbus Multi-Inverter" through HACS.
+3. Update through HACS to v1.2.0
 
 4. Restart Home Assistant
 
