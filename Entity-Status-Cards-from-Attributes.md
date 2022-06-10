@@ -25,5 +25,6 @@ entities:
 ```
 
 The examples above will display like this:
+
 <img width="511" alt="Screen Shot 2022-06-10 at 3 33 02 PM" src="https://user-images.githubusercontent.com/48533968/173158910-e0946511-9e13-46b0-a633-6f0d9eadf78d.png">
 
