@@ -13,11 +13,11 @@ Another possibility is an external device connected to the inverter's Ethernet p
 ## Inverter Configuration
 Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...). Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower (master/slave). If you have meters connected, the meter ID can overlap an inverter Device ID because they're on different RS485 busses (the SolarEdge meter ships with default ID 2).
 
-You can configure the starting inverter address with the "Inverter Modbus Address (Device ID)" option when setting up the integration. This will be the starting device address if "Number of Inverters" is greater than 1. For example, if you configure the Device ID to 4 and Number of Inverters to 3, then your inverters will be addressed as IDs 4, 5, 6 with optional meters connected to ID 4. The default is 1, which will address additional inverters as 2, 3, 4, etc.
+You can configure the starting inverter address with the "Inverter Modbus Address (Device ID)" option when setting up the integration. This will be the starting device address if "Number of Inverters" is greater than 1. For example, if you configure the Device ID to 4 and Number of Inverters to 3, then your inverters will be addressed as IDs 4, 5, 6. The default is 1, which will address additional inverters as 2, 3, 4, etc.
 
 If you only have one inverter, leave "Number of Inverters" set to the default of 1.
 
-If you are using meters 1-3, the meters must be connected to the same device configured in "Inverter Modbus Address (Device ID)". A future version of this integration will allow this to be configured separately.
+Meters will be automatically detected by default. If you want to enable battery auto-detection, configure the integration after adding it (see Integration Configuration Options).
 
 ## Additional Inverters
 Make sure the Device ID of your second (or third, forth, etc. ) inverter is set correctly on the RS485 connection. Each inverter on the bus must have a unique Device ID. If your Leader/Master inverter is Device ID 1, then the Follower/Slave inverters must start with Device ID 2 and increase by one.
@@ -30,8 +30,6 @@ Depending on the firmware version of your inverter it may read Master or Leader 
 
 ## Integration Configuration Options
 After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
-
-<img width="406" alt="Screen Shot 2022-06-10 at 5 46 36 PM" src="https://user-images.githubusercontent.com/48533968/173166026-c0f51bc0-0516-4e6b-8813-fc50168351ce.png">
 
 <img width="314" alt="Screen Shot 2022-06-10 at 5 46 27 PM" src="https://user-images.githubusercontent.com/48533968/173166027-80e876c9-4d3f-47b7-9370-01f5fc423e7c.png">
 
@@ -52,3 +50,5 @@ Automatically look for and add meter devices on start up. Default is enabled.
 Automatically look for and add battery devices on start up. Default is disabled.
 
 Battery registers are not officially supported by SolarEdge. Use at your own risk!
+
+<img width="406" alt="Screen Shot 2022-06-10 at 5 46 36 PM" src="https://user-images.githubusercontent.com/48533968/173166026-c0f51bc0-0516-4e6b-8813-fc50168351ce.png">
