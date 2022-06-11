@@ -29,9 +29,26 @@ If the Device ID is not set correctly the inverters can still report data to Sol
 Depending on the firmware version of your inverter it may read Master or Leader for the first inverter, and Slave or Follower for additional inverters.
 
 ## Integration Configuration Options
-After setting up the integration, you can change the polling frequency (default 60 seconds) by clicking on the "configure" button on your integrations panel:
+After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
 
-<img width="318" alt="Screen Shot 2022-05-19 at 9 28 44 AM" src="https://user-images.githubusercontent.com/48533968/169351053-a9d83b18-8006-4330-b0a9-7350c8c2be52.png">
+<img width="406" alt="Screen Shot 2022-06-10 at 5 46 36 PM" src="https://user-images.githubusercontent.com/48533968/173166026-c0f51bc0-0516-4e6b-8813-fc50168351ce.png">
 
-<img width="426" alt="Screen Shot 2022-05-19 at 9 31 33 AM" src="https://user-images.githubusercontent.com/48533968/169351556-ae397da3-5a7d-4532-ae48-a5e81c5b647c.png">
+<img width="314" alt="Screen Shot 2022-06-10 at 5 46 27 PM" src="https://user-images.githubusercontent.com/48533968/173166027-80e876c9-4d3f-47b7-9370-01f5fc423e7c.png">
 
+### Polling Frequency
+Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
+
+### Single Device Entity
+This option changes the presentation of static device information. Default is enabled.
+
+Select this option to use the `_device` entity for device information. They will be attributes of the entity.
+
+Disable this option to create individual sensor entities for device information.
+
+### Auto-Detect Meters
+Automatically look for and add meter devices on start up. Default is enabled.
+
+### Auto-Detect Batteries
+Automatically look for and add battery devices on start up. Default is disabled.
+
+Battery registers are not officially supported by SolarEdge. Use at your own risk!
