@@ -5,10 +5,10 @@
 
 This only needs to be done on the Leader (Master) inverter with the IP (network) connection.
 
-### Potential Wi-Fi Incompatibility with Modbus/TCP
-There have been reports that newer SolarEdge firmware versions block Modbus/TCP when using a wireless connection. You may need to contact SolarEdge to downgrade firmware if this is the case, or switch to using the wired Ethernet port on your inverter.
+### Wi-Fi Incompatibility with Modbus/TCP
+There have been reports that newer SolarEdge firmware versions block Modbus/TCP over wireless connections. You may need to contact SolarEdge to downgrade firmware if this is the case, or switch to using the wired Ethernet port on your inverter (recommended).
 
-Another possibility is an external device connected to the inverter's Ethernet port such as a [TP-Link TL-WR802N](https://www.tp-link.com/us/home-networking/wifi-router/tl-wr802n/). It supports a "client mode" which allows devices that require a wired connection to access an existing Wi-Fi network.
+One possibility is an external device connected to the inverter's Ethernet port such as a [TP-Link TL-WR802N](https://www.tp-link.com/us/home-networking/wifi-router/tl-wr802n/). It supports a "client mode" which allows devices that require a wired connection to access an existing Wi-Fi network.
 
 ## Inverter Configuration
 Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...). Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower (master/slave). If you have meters connected, the meter ID can overlap an inverter Device ID because they're on different RS485 busses (the SolarEdge meter ships with default ID 2).
