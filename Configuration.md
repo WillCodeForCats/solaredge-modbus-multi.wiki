@@ -1,7 +1,9 @@
 ## Enabling Modbus/TCP
 1. Enable WiFi Direct on the inverter by switching the red toggle switch on the inverter to "P" position for less than 5 seconds.
 2. Connect to the inverter access point like you would for a normal network. The WiFi password is published at the right side of the inverter, OR scan the QR code on the side of your inverter.
-3. Open up a browser and go to http://172.16.0.1 > Site Communication. From this page you can enable Modbus/TCP.
+3. Open up a browser and go to http://172.16.0.1 then click on Site Communication. From this page you can enable Modbus/TCP.
+
+![Screenshot_20220702-171625_Chrome](https://user-images.githubusercontent.com/48533968/177019957-f6056ffc-62f5-4227-bc8e-a50981fe3a39.png) ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177019959-1d527eca-9c8d-457d-b878-4863445a592d.png) ![Screenshot_20220702-171713_Chrome](https://user-images.githubusercontent.com/48533968/177019960-7e1b5555-37c1-46c3-8a22-638081f104d4.png)
 
 This only needs to be done on the Leader (Master) inverter with the IP (network) connection.
 
