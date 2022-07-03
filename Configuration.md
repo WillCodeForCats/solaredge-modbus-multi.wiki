@@ -13,13 +13,13 @@ There have been reports that newer SolarEdge firmware versions block Modbus/TCP 
 One possibility is an external device connected to the inverter's Ethernet port such as a [TP-Link TL-WR802N](https://www.tp-link.com/us/home-networking/wifi-router/tl-wr802n/). It supports a "client mode" which allows devices that require a wired connection to access an existing Wi-Fi network.
 
 ## Inverter Configuration
-Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...). Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower (master/slave). If you have meters connected, the RS485 meter Device ID can overlap an inverter Device ID because they're on different RS485 busses (the SolarEdge meter ships with default ID 2).
+Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...). Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower (master/slave). If you have meters connected, the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses.
 
-### On the Leader (Master) inverter:
+### On the Leader (Master) inverter
 
 ![Screenshot_20220702-171625_Chrome](https://user-images.githubusercontent.com/48533968/177020018-dd283bb7-5073-4c89-931d-a10d3f11b5a1.png) ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177020022-c64cc8c5-992b-402d-b9cf-494263a4af0a.png) ![Screenshot_20220702-171947_Chrome](https://user-images.githubusercontent.com/48533968/177020027-b158b0c2-5ee6-4ceb-98f4-5c79e9c9ce75.png)
 
-### On a Follower (Slave) inverter:
+### On a Follower (Slave) inverter
 
 ![Screenshot_20220702-171625_Chrome](https://user-images.githubusercontent.com/48533968/177020082-27b3ca14-b5d7-4fe0-bb92-a747328e22cf.png) ![Screenshot_20220702-172028_Chrome](https://user-images.githubusercontent.com/48533968/177020100-2def999f-782f-401b-8814-7fb8a143e629.png) ![Screenshot_20220702-172041_Chrome](https://user-images.githubusercontent.com/48533968/177020101-1fac1c64-278c-474f-851a-f6966ee62646.png)
 
@@ -34,6 +34,8 @@ Meters will be automatically detected by default. If you want to enable battery 
 Depending on the firmware version of your inverter it may read Master or Leader for the first inverter, and Slave or Follower for additional inverters.
 
 ### Meter settings on an inverter:
+The RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses. The SolarEdge meter ships with default ID 2.
+
 ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177020206-c76678c2-fc2d-49e2-b02f-406cf3a85cee.png)
 ![Screenshot_20220702-173918_Chrome](https://user-images.githubusercontent.com/48533968/177020248-1fad2609-0e6c-4ce7-890a-f27df1280386.jpg)
 ![Screenshot_20220702-173931_Chrome](https://user-images.githubusercontent.com/48533968/177020249-6c7aa11e-cf5f-4c33-9c99-1da24878424e.jpg)
