@@ -37,8 +37,8 @@ Depending on the firmware version of your inverter it may read Master or Leader 
 The RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses. The SolarEdge meter ships with default ID 2.
 
 ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177020206-c76678c2-fc2d-49e2-b02f-406cf3a85cee.png)
-![Screenshot_20220702-173918_Chrome](https://user-images.githubusercontent.com/48533968/177020248-1fad2609-0e6c-4ce7-890a-f27df1280386.jpg)
-![Screenshot_20220702-173931_Chrome](https://user-images.githubusercontent.com/48533968/177020249-6c7aa11e-cf5f-4c33-9c99-1da24878424e.jpg)
+![Screenshot_20220702-173918_Chrome](https://user-images.githubusercontent.com/48533968/177020357-6a4f33db-cdc9-478e-a53f-f49d944503d2.png)
+![Screenshot_20220702-173931_Chrome](https://user-images.githubusercontent.com/48533968/177020302-8806cba0-c908-4d25-9f7f-d8dab1102e32.png)
 
 ## Integration Configuration Options
 After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
