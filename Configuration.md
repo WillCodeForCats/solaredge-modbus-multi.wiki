@@ -25,12 +25,6 @@ Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...). Eith
 
 Make sure the Device ID of your second (or third, forth, etc. ) inverter is set correctly on the RS485 connection. Each inverter on the bus must have a unique Device ID. If your Leader/Master inverter is Device ID 1, then the Follower/Slave inverters must start with Device ID 2 and increase by one. If the Device ID is not set correctly the inverters can still report data to SolarEdge, but will not work with Modbus/TCP or this integration.
 
-You can configure the starting inverter address with the "Inverter Modbus Address (Device ID)" option when setting up the integration. This will be the starting device address if "Number of Inverters" is greater than 1. For example, if you configure the Device ID to 4 and Number of Inverters to 3, then your inverters will be addressed as IDs 4, 5, 6. The default is 1, which will address additional inverters as 2, 3, 4, etc.
-
-If you only have one inverter, leave "Number of Inverters" set to the default of 1.
-
-Meters will be automatically detected by default. If you want to enable battery auto-detection, configure the integration after adding it (see Integration Configuration Options).
-
 Depending on the firmware version of your inverter it may read Master or Leader for the first inverter, and Slave or Follower for additional inverters.
 
 ### Meter settings on an inverter:
@@ -39,6 +33,20 @@ The RS485 meter Device ID does not conflict with any inverter's Device ID becaus
 ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177020206-c76678c2-fc2d-49e2-b02f-406cf3a85cee.png)
 ![Screenshot_20220702-173918_Chrome](https://user-images.githubusercontent.com/48533968/177020357-6a4f33db-cdc9-478e-a53f-f49d944503d2.png)
 ![Screenshot_20220702-173931_Chrome](https://user-images.githubusercontent.com/48533968/177020302-8806cba0-c908-4d25-9f7f-d8dab1102e32.png)
+
+## Integration Configuration
+
+In Home Assistant, add a new integration and search for "SolarEdge Modbus Multi-Inverter".
+
+<img width="412" alt="Screen Shot 2022-07-02 at 5 53 49 PM" src="https://user-images.githubusercontent.com/48533968/177020396-4fd30107-b240-45f4-a0fb-c04a8d8e6fd5.png">
+
+Enter the IP address or host name of your inverter with Modbus/TCP enabled. The default port number is 1502.
+
+If you only have one inverter, leave "Number of Inverters" set to the default of 1. Otherwise, set this number to the total number of inverters in your Leader/Follower chain.
+
+You can configure the Leader (Master) inverter address with the "Inverter Modbus Address (Device ID)" option when setting up the integration. This will be the starting Device ID if "Number of Inverters" is greater than 1. For example, if you configure the Device ID to 4 and Number of Inverters to 3, then your inverters will be addressed as IDs 4, 5, 6. The default is 1, which will address the inverters as 2, 3, 4, etc.
+
+Meters will be automatically detected by default. If you want to enable battery auto-detection, configure the integration after adding it (see Integration Configuration Options).
 
 ## Integration Configuration Options
 After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
