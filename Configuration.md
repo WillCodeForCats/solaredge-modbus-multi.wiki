@@ -36,7 +36,7 @@ The RS485 meter Device ID does not conflict with any inverter's Device ID becaus
 
 ## Integration Configuration
 
-In Home Assistant, add a new integration and search for "SolarEdge Modbus Multi-Inverter".
+In Home Assistant, add a new integration and search for "SolarEdge Modbus Multi".
 
 <img width="412" alt="Screen Shot 2022-07-02 at 5 53 49 PM" src="https://user-images.githubusercontent.com/48533968/177020396-4fd30107-b240-45f4-a0fb-c04a8d8e6fd5.png">
 
