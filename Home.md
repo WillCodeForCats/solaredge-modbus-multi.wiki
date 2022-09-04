@@ -9,6 +9,7 @@ This integration is ideal for multiple inverter installations where you have a s
 * Meter support for 1 to 3 meters per inverter.
 * Battery support for 1 or 2 batteries per inverter.
 * Automatically detects meters and batteries.
+* Supports Three Phase Inverters with Synergy Technology.
 * Polling frequency configuration option (10 to 86400 seconds).
 * Configurable starting inverter device ID.
 * Connects using Modbus/TCP - no cloud dependencies.
