@@ -1,8 +1,10 @@
-# solaredge-modbus-multi
+# SolarEdge Modbus Multi Device (solaredge-modbus-multi)
 
-A Home Assistant integration for SolarEdge inverters. Connects locally using Modbus/TCP to single or multiple inverters, including meters.
+A Home Assistant integration for SolarEdge inverters using Modbus/TCP. It supports single inverters, multiple inverters, meters, batteries, and many other improvements over other integrations that didn't work well with a multi-device setup.
 
-This integration is ideal for multiple inverter installations where you have a single Leader (Master) inverter connected to the network, with one or more Follower (Slave) inverters connected using the RS485 bus. This integration also supports up to three meters and two batteries per inverter with auto-detection for meters and batteries.
+It is designed to communicate locally using Modbus/TCP where you have a single Leader (Master) inverter connected with one or more Follower (Slave) inverters chained using the RS485 bus. Inverters can have up to three meters and two batteries.
+
+Simple single inverter setups are fully supported - multiple devices is a feature, not a requirement.
 
 ## Major Features
 * Inverter support for 1 to 32 SolarEdge inverters.
