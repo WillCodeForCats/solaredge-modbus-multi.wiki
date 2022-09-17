@@ -18,13 +18,14 @@ This integration is ideal for multiple inverter installations where you have a s
 * User friendly configuration through Config Flow.
 
 ## More Features
+* Complete device and entity category support in Home Assistant.
 * Supports the Energy Dashboard and Long Term Statistics.
-* Uses a current version of pymodbus.
+* Robust error handling and polling cycle handling.
+* Dynamic loading/reloading and configurable options through Home Assistant UI.
 * Opens a connection every poll cycle instead of holding it open (with option to hold open).
 * Meter events: shows one or more active meter events as an attribute, or an empty list if no events.
-* Complete device and entity category support.
-* Robust error handling and polling cycle handling.
-* Validates sensors based on SunSpec model.
-* Dynamic loading/reloading and configurable options through Home Assistant UI.
-* Sensors that are unsupported or invalid will now be treated as "unavailable" in Home Assistant.
+* Sensors that are unsupported or invalid are treated as "unavailable".
+* Avoids stale sensor data by changing state to "unavailable" if an update fails.
 * Sensors with units VA, var, VAh, and varh are considered advanced types, disabled by default to avoid sensor clutter.
+* Validates sensors based on SunSpec model.
+* Uses a current version of pymodbus.
