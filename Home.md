@@ -4,7 +4,7 @@ A Home Assistant integration for SolarEdge inverters. Connects locally using Mod
 
 This integration is ideal for multiple inverter installations where you have a single Leader (Master) inverter connected to the network, with one or more Follower (Slave) inverters connected using the RS485 bus. This integration also supports up to three meters and two batteries per inverter with auto-detection for meters and batteries.
 
-## Features
+## Major Features
 * Inverter support for 1 to 32 SolarEdge inverters.
 * Meter support for 1 to 3 meters per inverter.
 * Battery support for 1 or 2 batteries per inverter.
@@ -17,16 +17,14 @@ This integration is ideal for multiple inverter installations where you have a s
 * Supports status and error reporting sensors.
 * User friendly configuration through Config Flow.
 
-## Other Things
-* Set measurement state class where applicable
-* Use Home Assistant core constants for sensor units
-* Use a recent version of pymodbus
-* Open/close the modbus/tcp connection every poll cycle instead of holding it open.
-* Meter event descriptions: list of one or more active meter events as an attribute, or an empty list if no events are active.
-* Entity category support (PR Entity category support #8)
-* Catch cycle errors better - don't pass exceptions up to Home Assistant (PR Use more try-except #9)
-* Add validation for sensors based on Sunspec model. (PR Add validation for sensors based on Sunspec model #11)
-* Sensors that are unsupported or invalid will now be treated as "unavailable" in Home Assistant. (PR Add validation for sensors based on Sunspec model #11)
-* Treat sensors with units VA, var, VAh, and varh as advanced sensor types. Make them disabled by default to avoid sensor clutter, but advanced users can enable them if desired. (PR Advanced sensor types #10)
-* Breaking change: Changed VAR to var and VARh to varh to match SI units for volt amp reactive. However, unless someone was using an alternative meter the SolarEdge branded meter used in testing did not use these values (they were always 0)
-* Device classes were added to more sensors, and depreciated constants were removed per Home Assistant release 2021.12.0
+## More Features
+* Supports the Energy Dashboard and Long Term Statistics.
+* Uses a current version of pymodbus.
+* Opens a connection every poll cycle instead of holding it open (with option to hold open).
+* Meter events: shows one or more active meter events as an attribute, or an empty list if no events.
+* Complete device and entity category support.
+* Robust error handling and polling cycle handling.
+* Validates sensors based on SunSpec model.
+* Dynamic loading/reloading and configurable options through Home Assistant UI.
+* Sensors that are unsupported or invalid will now be treated as "unavailable" in Home Assistant.
+* Sensors with units VA, var, VAh, and varh are considered advanced types, disabled by default to avoid sensor clutter.
