@@ -1,4 +1,4 @@
-### Battery Import/Export Energy
+### Battery Energy
 
 The kWh counters for battery energy import (charging) and export (discharging) are known to reset to zero randomly, which causes unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which should mean they will never reset to zero, however this does not appear to be true.
 
