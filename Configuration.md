@@ -27,7 +27,7 @@ Make sure the Device ID of your second (or third, forth, etc. ) inverter is set 
 
 Depending on the firmware version of your inverter it may read Master or Leader for the first inverter, and Slave or Follower for additional inverters.
 
-### Meter settings on an inverter:
+### Meter Settings
 The RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses. The SolarEdge meter ships with default ID 2.
 
 ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177020206-c76678c2-fc2d-49e2-b02f-406cf3a85cee.png)
