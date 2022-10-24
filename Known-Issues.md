@@ -1,6 +1,6 @@
 ### Battery Energy
 
-The kWh counters for battery energy import (charging) and export (discharging) are known to reset to zero randomly, which causes unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which should mean they will never reset to zero, however this does not appear to be true.
+The energy counters for battery energy import (charging) and export (discharging) are known to reset to zero randomly, which causes unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which should mean they should never reset to zero, however this does not appear to be true.
 
 There is no fix for this issue since it is most likely a hardware (battery controller or inverter firmware) problem. Battery users that experience this issue are encouraged to open a support request with SolarEdge or their installer.
 
