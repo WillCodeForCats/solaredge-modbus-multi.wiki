@@ -53,6 +53,8 @@ After setting up the integration, you can configure it by clicking on the "confi
 
 <img width="314" alt="Screen Shot 2022-06-10 at 5 46 27 PM" src="https://user-images.githubusercontent.com/48533968/173166027-80e876c9-4d3f-47b7-9370-01f5fc423e7c.png">
 
+<img width="412" alt="Screen Shot 2022-10-25 at 5 25 04 PM" src="https://user-images.githubusercontent.com/48533968/197906198-dc06f347-3f82-469e-ba0c-d61fb293b226.png">
+
 ### Polling Frequency
 Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
 
@@ -71,4 +73,7 @@ Automatically look for and add battery devices on start up. Default is disabled.
 
 Battery registers are not officially supported by SolarEdge. Use at your own risk!
 
-<img width="406" alt="Screen Shot 2022-06-10 at 5 46 36 PM" src="https://user-images.githubusercontent.com/48533968/173166026-c0f51bc0-0516-4e6b-8813-fc50168351ce.png">
+### Advanced Power Control
+Warning: The Advanced Power Control options can violate utility agreements, alter your utility billing (i.e increase your bills if used improperly), may require special equipment to be installed (such as meters), and overwrite provisioning by SolarEdge or your installer. Use at your own risk!
+
+By enabling these functions the user agrees that if something bad happens, or a large bill is generated, or you change a setting required by local laws or utility agreements, it's your problem. Don't open an issue to complain that a setting exposed by enabling Advanced Power Control caused trouble: power control functions for StorEdge and Export are disabled by default for this reason. If you know what you are doing and you recorded the original settings in case there are problems so you can revert to the last known good configuration, then you should be relatively safe.
