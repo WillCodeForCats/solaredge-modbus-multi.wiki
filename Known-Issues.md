@@ -1,7 +1,9 @@
 ### Battery Energy
 
-The energy counters for battery energy import (charging) and export (discharging) are known to reset to zero randomly, which causes unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which should mean they should never reset to zero, however this does not appear to be true.
+The energy counters for battery energy import (charging) and export (discharging) are known to reset to zero randomly, which can cause unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which should mean they should never reset to zero, however this does not appear to be true.
 
 There is no fix for this issue since it is most likely a hardware (battery controller or inverter firmware) problem. Battery users that experience this issue are encouraged to open a support request with SolarEdge or their installer.
+
+In [Release v2.2.7-pre.5](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.2.7-pre.5) (PR #177) an option was added to allow battery energy counters to reset to zero. It was rerpoted in discussion #175 that not all inverter/battery combinations are affected. This option allows battery energy to reset to zero when enabled, but by default assumes the proper behavior for a lifetime energy counter.
 
 Ref: [Issue #118](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/118) and [Pull Request #122](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/122)
