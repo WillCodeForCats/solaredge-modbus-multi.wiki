@@ -4,6 +4,8 @@ By enabling these functions the user agrees that if something bad happens, or a 
 
 Before you can send commands to your inverters you will need to enable Power Control Options. For more information see the [Configuration section of the wiki.](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Configuration)
 
+Please note: after sending a command to your inverters it may take some time for them to process commands. During this time some inverters become unresponsive, which will cause entities to become unavailable until the next successful update cycle. You can try to work around this by adjusting the value of the Inverter Command Delay option (default 3 seconds).
+
 ## Storage Control Modes
 
 **Solar Power Only (Off):** 
