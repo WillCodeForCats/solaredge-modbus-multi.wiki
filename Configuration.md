@@ -53,7 +53,7 @@ After setting up the integration, you can configure it by clicking on the "confi
 
 <img width="314" alt="Screen Shot 2022-06-10 at 5 46 27 PM" src="https://user-images.githubusercontent.com/48533968/173166027-80e876c9-4d3f-47b7-9370-01f5fc423e7c.png">
 
-<img width="412" alt="Screen Shot 2022-10-25 at 5 25 04 PM" src="https://user-images.githubusercontent.com/48533968/197906198-dc06f347-3f82-469e-ba0c-d61fb293b226.png">
+<img width="417" alt="Screen Shot 2022-11-27 at 10 24 13 PM" src="https://user-images.githubusercontent.com/48533968/204208175-ffe6cd98-94ea-4a74-9efe-36410c603c13.png">
 
 ### Polling Frequency
 Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
@@ -61,9 +61,12 @@ Default 300 seconds (5 minutes). This option changes how often the inverters are
 ### Single Device Entity
 This option changes the presentation of static device information. Default is enabled.
 
-Select this option to use the `_device` entity for device information. They will be attributes of the entity.
+The `_device` entity contains attributes with device information. When this option is disabled, some information will be presented as individual sensor entities. Disabling this option is depreciated and may be removed in a future release.
 
-Disable this option to create individual sensor entities for device information.
+### Keep Modbus Connection Open
+When enabled, this option will tell the integration to try and hold the connection to the inverter open at all times. The default is to close the connection after a polling cycle completes.
+
+If the polling interval is 10 seconds or less this option is automatically enabled.
 
 ### Auto-Detect Meters
 Automatically look for and add meter devices on start up. Default is enabled.
@@ -73,7 +76,24 @@ Automatically look for and add battery devices on start up. Default is disabled.
 
 Battery registers are not officially supported by SolarEdge. Use at your own risk!
 
-### Advanced Power Control
-Warning: The Advanced Power Control options can violate utility agreements, alter your utility billing (i.e increase your bills if used improperly), may require special equipment to be installed (such as meters), and overwrite provisioning by SolarEdge or your installer. Use at your own risk!
+### Power Control Options
+Warning: The Power Control Options can violate utility agreements, alter your utility billing (i.e increase your bills if used improperly), may require special equipment to be installed (such as meters), and overwrite provisioning by SolarEdge or your installer. Use at your own risk!
 
 By enabling these functions the user agrees that if something bad happens, or a large bill is generated, or you change a setting required by local laws or utility agreements, it's your problem. Don't open an issue to complain that a setting exposed by enabling Advanced Power Control caused trouble: power control functions for StorEdge and Export are disabled by default for this reason. If you know what you are doing and you recorded the original settings in case there are problems so you can revert to the last known good configuration, then you should be relatively safe.
+
+### Allow Battery Energy to Reset
+This option is used with LG batteries that do not treat battery energy import and export as lifetime counters. When enabled, this option allows battery energy to go backwards to or display zero. For more information see: [Known Issues -> Battery Energy](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#battery-energy)
+
+## Power Control Options
+<img width="609" alt="Screen Shot 2022-11-27 at 10 29 43 PM" src="https://user-images.githubusercontent.com/48533968/204208949-f890f7ff-6ed1-4c1d-ab56-89dfd2636c4a.png">
+
+### Enable Storage Control
+This option enables commands related to battery storage.
+
+### Enable Site Limit Control
+This option enables commands related to export sites limits and production site limits.
+
+### Inverter Command Delay
+After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command, which will cause entities to become unavailable until the next successful read.
+
+Default: 3 seconds. Valid range: 1 to 10 seconds.
