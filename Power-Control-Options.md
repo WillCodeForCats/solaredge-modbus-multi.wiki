@@ -2,23 +2,37 @@
 
 Warning: These options can violate utility agreements, alter your utility billing, may require special equipment, and overwrite provisioning by SolarEdge or your installer. Use at your own risk!
 
-## StorEdge Control
-_Available in Pre-Release Only_
+By enabling these functions the user agrees that if something bad happens, or a large bill is generated, or you change a setting required by local laws or utility agreements, it's your problem. Don't open an issue to complain about settings: power control functions are disabled by default for this reason. If you know what you are doing and you recorded the original settings in case there are problems so you can revert to the last known good configuration, then you should be relatively safe.
 
-### Charge/Discharge Modes
-**Off:** Turn off.
+## Storage Control Modes
 
-**Charge from Excess PV Power Only:** Only PV excess power not going to AC is used for charging the battery. Inverter Active Power Limit (or the inverter rated power whichever is lower) sets how much power the inverter is producing to the AC. In this mode, the battery cannot be discharged. If the PV power is lower than Active Power Limit the AC production will be equal to the PV power.
+**Solar Power Only (Off):** 
 
-**Charge from PV First:** The Battery charge has higher priority than AC production. First charge the battery then produce AC. If Remote Charge Limit is lower than PV excess power goes to AC according to Active Power Limit. If Active Power Limit is reached and battery Remote Charge Limit is reached, PV power is curtailed.
+No battery charging/discharging; for using the system without storage capabilities.
 
-**Charge from PV and AC:** Charge from both PV and AC with priority on PV power. If PV production is lower than Remote Charge Limit, the battery will be charged from AC up to Active Power Limit. If PV power is larger than Remote Charge Limit the excess PV power will be directed to the AC up to the Active Power Limit beyond which the PV is curtailed.
+**Charge from Clipped Solar Power:** 
 
-**Maximize Export:** Discharge battery to meet max inverter AC limit. AC power is maintained to Active Power Limit, using PV power and/or battery power. If the PV power is not sufficient, battery power is used to complement AC power up to Remote Discharge Limit. In this mode, charging excess power will occur if there is more PV than the AC limit.
+If PV production > inverter maximum production for self-consumption and grid export (up to the grid export limit and never more than inverter nameplate power), charge the battery.
 
-**Discharge to Match Load:** Discharging to the grid is not allowed. _Requires an external consumption/export meter._
+**Charge from Solar Power:** 
 
-**Maximize self consumption**: _Requires an external consumption/export meter._
+Charge battery from PV production until it is full, and only then use PV production for self-consumption and grid export.
 
-## Export Limit Control
+**Charge from Solar Power and Grid:** 
+
+Charge battery from PV production and grid power (if needed) until it is full. Only then use PV production for self-consumption and grid export.
+
+**Discharge to Maximize Export:**
+
+If PV production < inverter maximum production (nameplate or limited power), discharge battery for self-consumption and grid export until the inverter reaches its power limit.
+
+**Discharge to Minimize Import:** 
+
+If PV production < consumption, discharge battery only for self-consumption, not for grid export. _Requires an external consumption/export meter._
+
+**Maximize self consumption**: 
+
+Use PV production for self-consumption, then charge/discharge battery as needed to maximize self-consumption. _Requires an external consumption/export meter._
+
+## Site Limit Control
 _Coming Soon_
