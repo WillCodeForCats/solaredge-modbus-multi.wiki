@@ -6,6 +6,8 @@ Before you can send commands to your inverters you will need to enable Power Con
 
 Please note: after sending a command to your inverters it may take some time for them to process commands. During this time some inverters become unresponsive, which will cause entities to become unavailable until the next successful update cycle. You can try to work around this by adjusting the value of the Inverter Command Delay option (default 3 seconds).
 
+If you're upgrading from a different integration, be aware that many of the names used here are difference since this integration prefers names based on similar settings available in the SolarEdge portals and SetApp.
+
 ## Storage Control Modes
 
 **Solar Power Only (Off):** 
@@ -37,4 +39,19 @@ If PV production < consumption, discharge battery only for self-consumption, not
 Use PV production for self-consumption, then charge/discharge battery as needed to maximize self-consumption. _Requires an external consumption/export meter._
 
 ## Site Limit Control
-_Coming Soon_
+
+**Disabled**
+
+Site Limit is not used to control export or production.
+
+**Export Control (Export/Import Meter)**
+
+The Site Limit is an export control using a Export/Import Meter for feedback.
+
+**Export Control (Consumption Meter)**
+
+The Site Limit is an export control using a Consumption Meter for feedback.
+
+**Production Control**
+
+The Site Limit is a PV production control.
