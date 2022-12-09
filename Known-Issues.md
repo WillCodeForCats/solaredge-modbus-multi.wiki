@@ -1,3 +1,7 @@
+### Incorrect or Missing Battery Values
+
+If you are seeing incorrect values for battery data or sensors that were previously working started to show as unavailable, you may need to power cycle your battery and inverter to re-sync or reestablish communications with the battery.
+
 ### Battery Energy
 
 The energy counters for battery energy import (charging) and export (discharging) will reset to zero when used with LG batteries, which can cause unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which means they should never reset to zero, however LG batteries do not provide lifetime charge/discharge data.
