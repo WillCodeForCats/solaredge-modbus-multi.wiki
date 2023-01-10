@@ -39,7 +39,7 @@ The RS485 meter Device ID does not conflict with any inverter's Device ID becaus
 Note that these inverters (like SE5000H) can also have Modbus/TCP enabled. To do so:
 1. Enter Installer mode on the inverter by pressing the "OK" button for 5 seconds and entering the installer password. The default password is "12312312", which maps to "⬆️⬇️✅⬆️⬇️✅⬆️⬇️" buttons on the inverter.
 2. Go to "Communications" menu, then "LAN setup", where there will be an option to enter port for Modbus/TCP.
-3. While you are there, if you have a multi-inverter configuration, check that Modbus IDs are set up correctly and no two identical Modbus IDs are used on the same RS484 interface. If you update Modbus IDs, ensure that invertor IDs are sequential and the master inverter has the ID of 1.
+3. While you are there, if you have a multi-inverter configuration, check that Modbus IDs are set up correctly and no two identical Modbus IDs are used on the same RS485 interface. If you update Modbus IDs, ensure that invertor IDs are sequential and the master inverter has the ID of 1.
 
 ## Integration Configuration
 
