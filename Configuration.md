@@ -76,6 +76,8 @@ Automatically look for and add battery devices on start up. Default is disabled.
 
 Battery registers are not officially supported by SolarEdge. Use at your own risk!
 
+If you enable this and your batteries don't show up, read [Known Issues: Not All Inverters Support Battery Data](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#not-all-inverters-support-battery-data)
+
 ### Power Control Options
 Warning: The Power Control Options can violate utility agreements, alter your utility billing (i.e increase your bills if used improperly), may require special equipment to be installed (such as meters), and overwrite provisioning by SolarEdge or your installer. Use at your own risk!
 
