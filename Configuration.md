@@ -1,4 +1,5 @@
 ## Enabling Modbus/TCP
+### For SetApp inverters without LCD
 1. Enable WiFi Direct on the inverter by switching the red toggle switch on the inverter to "P" position for less than 5 seconds.
 2. Connect to the inverter access point like you would for a normal network. The WiFi password is published at the right side of the inverter, OR scan the QR code on the side of your inverter.
 3. Open up a browser and go to http://172.16.0.1 then click on Site Communication. From this page you can enable Modbus/TCP.
@@ -33,6 +34,12 @@ The RS485 meter Device ID does not conflict with any inverter's Device ID becaus
 ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177020206-c76678c2-fc2d-49e2-b02f-406cf3a85cee.png)
 ![Screenshot_20220702-173918_Chrome](https://user-images.githubusercontent.com/48533968/177020357-6a4f33db-cdc9-478e-a53f-f49d944503d2.png)
 ![Screenshot_20220702-173931_Chrome](https://user-images.githubusercontent.com/48533968/177020302-8806cba0-c908-4d25-9f7f-d8dab1102e32.png)
+
+### For inverters with LCD or without SetApp or without WiFi Direct mode
+Note that these inverters (like SE5000H) can also have Modbus/TCP enabled. To do so:
+1. Enter Installer mode on the inverter by pressing the "OK" button for 5 seconds and entering the installer password. The default password is "12312312", which maps to "⬆️⬇️✅⬆️⬇️✅⬆️⬇️" buttons on the inverter.
+2. Go to "Communications" menu, then "LAN setup", where there will be an option to enter port for Modbus/TCP.
+3. While you are there, if you have a multi-inverter configuration, check that Modbus IDs are set up correctly and no two identical Modbus IDs are used on the same RS484 interface. If you update Modbus IDs, ensure that invertor IDs are sequential and the master inverter has the ID of 1.
 
 ## Integration Configuration
 
