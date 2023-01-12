@@ -5,14 +5,14 @@ In Solaredge systems consisting of batteries and meters, the raw values reported
 Templated sensors should be entered in your configuration.yaml file, and the templates reloaded.
 
 ## Single inverter, Single Import / Export meter
-The diagram shows the system components, and the sensors that we have available natively from the integration.
+The diagram shows the system components, and the sensors that we have available natively from the integration. Arrow indicates positive flow.
 ```
                           ┌───────────┐
                           │    PV     │
                           └─────┬─────┘
                                 │
                          ╔══════╧═══════╗
-                         ║ I1 DC Power  ║
+                         ║ I1 DC Power  ║ ↓
                          ╚══════╤═══════╝
                                 │
                           ┌─────┴─────┐
@@ -20,9 +20,9 @@ The diagram shows the system components, and the sensors that we have available 
                           └─────┬─────┘
                                 │
                          ╔══════╧═══════╗
-                         ║ I1 AC Power  ║
+                         ║ I1 AC Power  ║↓
                          ╚══════╤═══════╝
-                                │
+                     ←          │
 ┌───────────┐ ╔══════════════╗  │   ┌───────────┐
 │   Grid    │─║ M1 AC Power  ║──┴───│   Load    │
 └───────────┘ ╚══════════════╝      └───────────┘
@@ -78,20 +78,20 @@ generation_to_house_entity: sensor.power_pv_load
 ```
 
 ## Single Inverter, Single Battery, Single Import / Export meter
-The diagram shows the system components, and the sensors that we have available natively from the integration.
+The diagram shows the system components, and the sensors that we have available natively from the integration. Arrow indicates positive flow.
 ```
               ┌───────────┐           ┌───────────┐
               │    PV     │           │ Battery 1 │
               └─────┬─────┘           └─────┬─────┘
                     │                       │
                     │                 ╔═════╧═════╗
-                    │                 ║ B1 Power  ║
+                    │                 ║ B1 Power  ║↑
                     │                 ╚═════╤═════╝
                     │                       │
                     └───────────┬───────────┘
                                 │
                          ╔══════╧═══════╗
-                         ║ I1 DC Power  ║
+                         ║ I1 DC Power  ║↓
                          ╚══════╤═══════╝
                                 │
                           ┌─────┴─────┐
@@ -99,9 +99,9 @@ The diagram shows the system components, and the sensors that we have available 
                           └─────┬─────┘
                                 │
                          ╔══════╧═══════╗
-                         ║ I1 AC Power  ║
+                         ║ I1 AC Power  ║↓
                          ╚══════╤═══════╝
-                                │
+                     ←          │
 ┌───────────┐ ╔══════════════╗  │   ┌───────────┐
 │   Grid    │─║ M1 AC Power  ║──┴───│   Load    │
 └───────────┘ ╚══════════════╝      └───────────┘
