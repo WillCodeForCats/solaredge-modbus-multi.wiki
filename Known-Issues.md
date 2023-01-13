@@ -21,6 +21,8 @@ Not all inverters support battery data over modbus even if you have batteries at
 
 If you turn on battery auto-detection and the integration doesn't show any batteries, then unfortunately you are one of the unlucky ones with an inverter that does not support battery data over modbus. When you turn on debug logging you will see `IllegalAddress` responses to `Inverter X battery Y` probes. Anytime you see an IllegalAddress response this means the inverter is saying it doesn't support the request. This is not a bug: it is a valid response from an inverter.
 
+This also affects the availability of all site limit and storage control options, which are part of the same data set as batteries.
+
 Some people have been successful in convincing SolarEdge to enable this functionality for them: [Discussion #63 (comment)](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/63#discussioncomment-4510743)
 
 Others have not had success with SolarEdge: [Discussion #63 (comment)](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/63#discussioncomment-4500443)
