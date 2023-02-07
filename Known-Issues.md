@@ -6,19 +6,6 @@ If you are seeing incorrect values for battery data or sensors that were previou
 
 Meters connected wireless with "SolarEdge Energy Net" or "SolarEdge Home Network" do not appear to be supported with modbus. Documentation indicates they have a wired RS485 option, so it's recommended remove any wireless connections and try the wired communication option.
 
-### Battery Energy
-
-The energy counters for battery energy import (charging) and export (discharging) will reset to zero when used with LG batteries, which can cause unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which means they should never reset to zero, however LG batteries do not provide lifetime charge/discharge data.
-
-There is no fix for this issue since it is a hardware (battery controller) issue. SolarEdge Energy Bank batteries have been reported to use lifetime counters correctly.
-
-Starting with [Release v2.2.7-pre.5](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.2.7-pre.5) (PR [#177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)) an option was added to allow battery energy counters to reset to zero. The default is disabled which assumes the proper behavior for a lifetime energy counter. Enabling this option may be required if you are using an LG battery.
-
-References:
-* [Issue #118](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/118) and [Pull Request #122](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/122)
-* [Discussion #175](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/175) and [Pull Request #177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)
-* SolarEdge Monitoring Server API, Page 30: https://www.solaredge.com/sites/default/files/se_monitoring_api.pdf
-
 ### Not All Inverters Support Battery Data
 
 Not all inverters support battery data over modbus even if you have batteries attached and recognized in SetApp. Battery data over modbus is a function that can be enabled or disabled by SolarEdge support. Some inverters have it enabled, some have it disabled. There is no known pattern which will be which.
@@ -32,3 +19,22 @@ Some people have been successful in convincing SolarEdge to enable this function
 Others have not had success with SolarEdge: [Discussion #63 (comment)](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/63#discussioncomment-4500443)
 
 For more information see [Discussion #63: Battery integration](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/63)
+
+### Third Battery Not Supported with Modbus
+
+The modbus interface only defines two batteries per inverter. If you have a third battery it can't be integrated using modbus.
+
+Integrating a third battery with modbus will require SolarEdge to extend their modbus support.
+
+### Battery Energy
+
+The energy counters for battery energy import (charging) and export (discharging) will reset to zero when used with LG batteries, which can cause unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which means they should never reset to zero, however LG batteries do not provide lifetime charge/discharge data.
+
+There is no fix for this issue since it is a hardware (battery controller) issue. SolarEdge Energy Bank batteries have been reported to use lifetime counters correctly.
+
+Starting with [Release v2.2.7-pre.5](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.2.7-pre.5) (PR [#177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)) an option was added to allow battery energy counters to reset to zero. The default is disabled which assumes the proper behavior for a lifetime energy counter. Enabling this option may be required if you are using an LG battery.
+
+References:
+* [Issue #118](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/118) and [Pull Request #122](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/122)
+* [Discussion #175](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/175) and [Pull Request #177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)
+* SolarEdge Monitoring Server API, Page 30: https://www.solaredge.com/sites/default/files/se_monitoring_api.pdf
