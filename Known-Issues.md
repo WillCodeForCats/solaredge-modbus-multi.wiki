@@ -2,6 +2,10 @@
 
 If you are seeing incorrect values for battery data or sensors that were previously working started to show as unavailable, you may need to power cycle your battery and inverter to re-sync or reestablish communications with the battery.
 
+### Meters connected with EnergyNet
+
+Meters connected wireless with "SolarEdge Energy Net" or "SolarEdge Home Network" do not appear to be supported with modbus. Documentation indicates they have a wired RS485 option, so it's recommended remove any wireless connections and try the wired communication option.
+
 ### Battery Energy
 
 The energy counters for battery energy import (charging) and export (discharging) will reset to zero when used with LG batteries, which can cause unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which means they should never reset to zero, however LG batteries do not provide lifetime charge/discharge data.
