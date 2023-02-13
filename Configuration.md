@@ -6,25 +6,20 @@
 
 ![Screenshot_20220702-171625_Chrome](https://user-images.githubusercontent.com/48533968/177019957-f6056ffc-62f5-4227-bc8e-a50981fe3a39.png) ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177019959-1d527eca-9c8d-457d-b878-4863445a592d.png) ![Screenshot_20220702-171713_Chrome](https://user-images.githubusercontent.com/48533968/177019960-7e1b5555-37c1-46c3-8a22-638081f104d4.png)
 
-This only needs to be done on the Leader (Master) inverter with the IP (network) connection.
-
-### Wi-Fi Incompatibility with Modbus/TCP
-There have been reports that newer SolarEdge firmware versions block Modbus/TCP over wireless connections. You may need to contact SolarEdge to downgrade firmware if this is the case, or switch to using the wired Ethernet port on your inverter (recommended).
-
-One possibility is an external device connected to the inverter's Ethernet port such as a [TP-Link TL-WR802N](https://www.tp-link.com/us/home-networking/wifi-router/tl-wr802n/). It supports a "client mode" which allows devices that require a wired connection to access an existing Wi-Fi network.
+This only needs to be done on the Leader inverter with the IP (network) connection.
 
 ## Inverter Configuration
-Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...). Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower (master/slave). If you have meters connected, the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses.
+**Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. If you have meters connected, the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses.
 
-### On the Leader (Master) inverter
+### On the Leader inverter
 
 ![Screenshot_20220702-171625_Chrome](https://user-images.githubusercontent.com/48533968/177020018-dd283bb7-5073-4c89-931d-a10d3f11b5a1.png) ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177020022-c64cc8c5-992b-402d-b9cf-494263a4af0a.png) ![Screenshot_20220702-171947_Chrome](https://user-images.githubusercontent.com/48533968/177020027-b158b0c2-5ee6-4ceb-98f4-5c79e9c9ce75.png)
 
-### On a Follower (Slave) inverter
+### On a Follower inverter
 
 ![Screenshot_20220702-171625_Chrome](https://user-images.githubusercontent.com/48533968/177020082-27b3ca14-b5d7-4fe0-bb92-a747328e22cf.png) ![Screenshot_20220702-172028_Chrome](https://user-images.githubusercontent.com/48533968/177020100-2def999f-782f-401b-8814-7fb8a143e629.png) ![Screenshot_20220702-172041_Chrome](https://user-images.githubusercontent.com/48533968/177020101-1fac1c64-278c-474f-851a-f6966ee62646.png)
 
-Make sure the Device ID of your second (or third, forth, etc. ) inverter is set correctly on the RS485 connection. Each inverter on the bus must have a unique Device ID. If your Leader/Master inverter is Device ID 1, then the Follower/Slave inverters must start with Device ID 2 and increase by one. If the Device ID is not set correctly the inverters can still report data to SolarEdge, but will not work with Modbus/TCP or this integration.
+Make sure the Device ID of your second (or third, forth, etc. ) inverter is set correctly on the RS485 connection. Each inverter on the bus must have a unique Device ID. If your Leader inverter is Device ID 1, then the Follower inverters must start with Device ID 2 and increase by one. If the Device ID is not set correctly the inverters can still report data to SolarEdge, but will not work with Modbus/TCP or this integration.
 
 Depending on the firmware version of your inverter it may read Master or Leader for the first inverter, and Slave or Follower for additional inverters.
 
@@ -39,7 +34,7 @@ The RS485 meter Device ID does not conflict with any inverter's Device ID becaus
 Note that these inverters (like SE5000H) can also have Modbus/TCP enabled. To do so:
 1. Enter Installer mode on the inverter by pressing the "OK" button for 5 seconds and entering the installer password. The default password is "12312312", which maps to "⬆️⬇️✅⬆️⬇️✅⬆️⬇️" buttons on the inverter.
 2. Go to "Communications" menu, then "LAN setup", where there will be an option to enter port for Modbus/TCP.
-3. While you are there, if you have a multi-inverter configuration, check that Modbus IDs are set up correctly and no two identical Modbus IDs are used on the same RS485 interface. If you update Modbus IDs, ensure that invertor IDs are sequential and the master inverter has the ID of 1.
+3. While you are there, if you have a multi-inverter configuration, check that Modbus IDs are set up correctly and no two identical Modbus IDs are used on the same RS485 interface. If you update Modbus IDs, ensure that inverter IDs are sequential and the master inverter has the ID of 1.
 
 ## Integration Configuration
 
@@ -51,7 +46,7 @@ Enter the IP address or host name of your inverter with Modbus/TCP enabled. The 
 
 If you only have one inverter, leave "Number of Inverters" set to the default of 1. Otherwise, set this number to the total number of inverters in your Leader/Follower chain.
 
-You can configure the Leader (Master) inverter address with the "Inverter Modbus Address (Device ID)" option when setting up the integration. This will be the starting Device ID if "Number of Inverters" is greater than 1. For example, if you configure the Device ID to 4 and Number of Inverters to 3, then your inverters will be addressed as IDs 4, 5, 6. The default is 1, which will address the inverters as 2, 3, 4, etc.
+You can configure the Leader inverter address with the "Inverter Modbus Address (Device ID)" option when setting up the integration. This will be the starting Device ID if "Number of Inverters" is greater than 1. For example, if you configure the Device ID to 4 and Number of Inverters to 3, then your inverters will be addressed as IDs 4, 5, 6. The default is 1, which will address the inverters as 2, 3, 4, etc.
 
 Meters will be automatically detected by default. If you want to enable battery auto-detection, configure the integration after adding it (see Integration Configuration Options).
 
