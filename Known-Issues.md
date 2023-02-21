@@ -8,11 +8,9 @@ Meters connected wireless with "SolarEdge Energy Net" or "SolarEdge Home Network
 
 ### Not All Inverters Support Battery Data
 
-Not all inverters support battery data over modbus even if you have batteries attached and recognized in SetApp. Battery data over modbus is a function that can be enabled or disabled by SolarEdge support. Some inverters have it enabled, some have it disabled. There is no known pattern which will be which.
+Not all inverters support battery data over modbus even if you have batteries attached and recognized in SetApp. Battery data over modbus is a function that can be enabled or disabled by SolarEdge support. Some inverters have it enabled, some have it disabled. There is no known pattern which will be which. **This also includes all site limit and storage control options, which are part of the same data set as batteries.**
 
 If you turn on battery auto-detection and the integration doesn't show any batteries, then unfortunately you are one of the unlucky ones with an inverter that does not support battery data over modbus. When you turn on debug logging you will see `IllegalAddress` responses to `Inverter X battery Y` probes. Anytime you see an IllegalAddress response this means the inverter is saying it doesn't support the request. This is not a bug: it is a valid response from an inverter.
-
-This also affects the availability of all site limit and storage control options, which are part of the same data set as batteries.
 
 Some people have been successful in convincing SolarEdge to enable this functionality for them: [Discussion #63 (comment)](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/63#discussioncomment-4510743)
 
