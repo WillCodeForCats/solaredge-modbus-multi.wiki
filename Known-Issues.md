@@ -36,3 +36,9 @@ References:
 * [Issue #118](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/118) and [Pull Request #122](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/122)
 * [Discussion #175](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/175) and [Pull Request #177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)
 * SolarEdge Monitoring Server API, Page 30: https://www.solaredge.com/sites/default/files/se_monitoring_api.pdf
+
+### Service Calls with pyscript Custom Integration
+
+Add the optional parameter `blocking=True` to service calls for proper function.
+
+See: https://hacs-pyscript.readthedocs.io/en/latest/reference.html#calling-services
