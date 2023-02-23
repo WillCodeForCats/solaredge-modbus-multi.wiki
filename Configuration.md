@@ -9,7 +9,7 @@
 This only needs to be done on the Leader inverter with the IP (network) connection.
 
 ## Inverter Configuration
-**Important: The inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. If you have meters connected, the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses.
+**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. If you have meters connected, the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses.
 
 ### On the Leader inverter
 
