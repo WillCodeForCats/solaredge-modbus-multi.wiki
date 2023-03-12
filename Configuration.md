@@ -1,3 +1,7 @@
+**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. If you have meters connected the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses using different bus modes.
+
+Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not. 
+
 ## Enabling Modbus/TCP
 ### For SetApp inverters without LCD
 1. Enable WiFi Direct on the inverter by switching the red toggle switch on the inverter to "P" position for less than 5 seconds.
@@ -9,7 +13,7 @@
 This only needs to be done on the Leader inverter with the IP (network) connection.
 
 ## Inverter Configuration
-**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. If you have meters connected, the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses.
+**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. If you have meters connected the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses using different bus modes.
 
 Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not. 
 
@@ -57,7 +61,7 @@ After setting up the integration, you can configure it by clicking on the "confi
 
 <img width="314" alt="Screen Shot 2022-06-10 at 5 46 27 PM" src="https://user-images.githubusercontent.com/48533968/173166027-80e876c9-4d3f-47b7-9370-01f5fc423e7c.png">
 
-<img width="417" alt="Screen Shot 2022-11-27 at 10 24 13 PM" src="https://user-images.githubusercontent.com/48533968/204208175-ffe6cd98-94ea-4a74-9efe-36410c603c13.png">
+<img width="415" alt="Screenshot 2023-03-12 at 2 19 04 PM" src="https://user-images.githubusercontent.com/48533968/224574410-8bd257f1-40f5-43c0-93c3-1d6897971ab2.png">
 
 ### Polling Frequency
 Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
@@ -65,7 +69,7 @@ Default 300 seconds (5 minutes). This option changes how often the inverters are
 ### Single Device Entity
 This option changes the presentation of static device information. Default is enabled.
 
-The `_device` entity contains attributes with device information. When this option is disabled, some information will be presented as individual sensor entities. Disabling this option is depreciated and may be removed in a future release.
+The `_device` entity contains attributes with device information. When this option is disabled, some information will be presented as individual sensor entities. Disabling this option is depreciated and will be removed in release v2.3.0.
 
 ### Keep Modbus Connection Open
 When enabled, this option will tell the integration to try and hold the connection to the inverter open at all times. The default is to close the connection after a polling cycle completes.
@@ -83,21 +87,34 @@ Battery registers are not officially supported by SolarEdge. Use at your own ris
 If you enable this and your batteries don't show up, read [Known Issues: Not All Inverters Support Battery Data](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#not-all-inverters-support-battery-data)
 
 ### Power Control Options
+This option allows enabling storage controls and site limit controls.
+
 Warning: The Power Control Options can violate utility agreements, alter your utility billing (i.e increase your bills if used improperly), may require special equipment to be installed (such as meters), and overwrite provisioning by SolarEdge or your installer. Use at your own risk!
+
+## Battery Options
+Additional options for batteries are available when Auto-Detect Batteries is enabled.
+
+<img width="414" alt="Screenshot 2023-03-12 at 2 19 14 PM" src="https://user-images.githubusercontent.com/48533968/224574461-9097082d-bdf7-42a7-aa95-b2bd4e66b08f.png">
+
+### Allow Battery Energy to Reset
+This option is used with batteries that do not treat battery energy import and export as lifetime counters. When enabled, this option allows battery energy to go backwards or reset to zero. For more information see: [Known Issues -> Battery Energy](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#battery-energy). The default is disabled.
+
+### Battery Rating Adjustment
+Some batteries may report some values that are higher than their rated (nameplate) values. Setting this option allows related sensors to display values over the rated values in validation checks.
+
+Default: 0 percent. Valid range: 0-100 percent.
+
+## Power Control Options
 
 By enabling these functions the user agrees that if something bad happens, or a large bill is generated, or you change a setting required by local laws or utility agreements, it's your problem. Don't open an issue to complain about settings: power control functions are disabled by default for this reason. If you know what you are doing and you recorded the original settings in case there are problems so you can revert to the last known good configuration, then you should be relatively safe.
 
-### Allow Battery Energy to Reset
-This option is used with LG batteries that do not treat battery energy import and export as lifetime counters. When enabled, this option allows battery energy to go backwards to or display zero. For more information see: [Known Issues -> Battery Energy](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#battery-energy)
-
-## Power Control Options
 <img width="609" alt="Screen Shot 2022-11-27 at 10 29 43 PM" src="https://user-images.githubusercontent.com/48533968/204208949-f890f7ff-6ed1-4c1d-ab56-89dfd2636c4a.png">
 
 ### Enable Storage Control
-This option enables commands related to battery storage.
+This option enables commands related to battery storage. The default is disabled.
 
 ### Enable Site Limit Control
-This option enables commands related to export sites limits and production site limits.
+This option enables commands related to export sites limits and production site limits. The default is disabled.
 
 ### Inverter Command Delay
 After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command, which will cause entities to become unavailable until the next successful read.
