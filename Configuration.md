@@ -1,4 +1,4 @@
-**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. If you have meters connected the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses using different bus modes.
+**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. When you have meters the RS485 meter Device ID does not conflict with the inverter's Device ID because they are on different RS485 busses using different bus modes.
 
 Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not. 
 
@@ -13,9 +13,9 @@ Each inverter must have a unique unit ID. The SolarEdge monitoring platform stil
 This only needs to be done on the Leader inverter with the IP (network) connection.
 
 ## Inverter Configuration
-**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. If you have meters connected the RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses using different bus modes.
+**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. When you have meters the RS485 meter Device ID does not conflict with the inverter's Device ID because they are on different RS485 busses using different bus modes.
 
-Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not. 
+Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not.
 
 ### On the Leader inverter
 
