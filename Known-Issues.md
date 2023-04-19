@@ -6,7 +6,7 @@ If you are seeing incorrect values for battery data or sensors that were previou
 
 Meters connected wireless with "SolarEdge Energy Net" or "SolarEdge Home Network" do not appear to be supported with modbus. Documentation indicates they have a wired RS485 option, so it's recommended remove any wireless connections and try the wired communication option.
 
-### Not All Inverters Support Battery Data
+### Not All Inverters Support Battery Data or Controls over Modbus
 
 Not all inverters support battery data over modbus even if you have batteries attached and recognized in SetApp. Battery data over modbus is a function that can be enabled or disabled by SolarEdge support. Some inverters have it enabled, some have it disabled. There is no known pattern which will be which. **This also includes all site limit and storage control options, which are part of the same data set as batteries.**
 
