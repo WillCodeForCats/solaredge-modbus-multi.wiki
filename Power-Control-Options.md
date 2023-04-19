@@ -2,7 +2,7 @@ Warning: These options can violate utility agreements, alter your utility billin
 
 By enabling these functions the user agrees that if something bad happens, or a large bill is generated, or you change a setting required by local laws or utility agreements, it's your problem. Don't open an issue to complain about settings: power control functions are disabled by default for this reason. If you know what you are doing and you recorded the original settings in case there are problems so you can revert to the last known good configuration, then you should be relatively safe.
 
-Before you can send commands to your inverters you will need to enable Power Control Options. For more information see the [Configuration section of the wiki.](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Configuration)
+Before you can send commands to your inverters you will need to enable Power Control Options. Read the [Integration Configuration Options section of the wiki.](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Configuration#integration-configuration-options)
 
 Please note: after sending a command to your inverters it may take some time for them to process commands. During this time some inverters become unresponsive, which will cause entities to become unavailable until the next successful update cycle. You can try to work around this by adjusting the value of the Inverter Command Delay option (default 3 seconds).
 
