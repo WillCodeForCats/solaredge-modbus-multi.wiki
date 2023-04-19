@@ -46,11 +46,11 @@ Site Limit is not used to control export or production.
 
 **Export Control (Export/Import Meter)**
 
-The Site Limit is an export control using a Export/Import Meter for feedback.
+The Site Limit is an export control using a Export/Import Meter for feedback. _Requires an external export/import meter._
 
 **Export Control (Consumption Meter)**
 
-The Site Limit is an export control using a Consumption Meter for feedback.
+The Site Limit is an export control using a Consumption Meter for feedback. _Requires an external consumption meter._
 
 **Production Control**
 
