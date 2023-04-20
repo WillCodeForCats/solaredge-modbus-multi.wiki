@@ -18,6 +18,12 @@ Others have not had success with SolarEdge: [Discussion #63 (comment)](https://g
 
 For more information see [Discussion #63: Battery integration](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/63)
 
+### Dual Function Meters
+
+Meters configured for dual function in SetApp (such as Production + E/I) will only report one of the meter functions over modbus. The meter function will be shown in the integration Device Info under "Hardware". Only values for the that function will be reported by the inverter over modbus. This is not a bug: this is how SolarEdge has chosen to implement dual function meters at this time.
+
+Reference: [Discussion #298](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/298)
+
 ### Third Battery Not Supported with Modbus
 
 The modbus interface only defines two batteries per inverter. If you have a third battery it can't be integrated using modbus.
