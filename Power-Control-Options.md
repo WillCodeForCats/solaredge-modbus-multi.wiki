@@ -55,3 +55,15 @@ The Site Limit is an export control using a Consumption Meter for feedback. _Req
 **Production Control**
 
 The Site Limit is a PV production control.
+
+**External Production**
+
+Enable when there is an additional non-SolarEdge power source (such as a third-party inverter) in the system.
+
+Calculated meters will only be sent if there is a production meter configured to measure the external power source.
+
+**Negative Site Limit**
+
+Site limit is used to set a minimum import power requirement.
+
+The system will not start production until the minimum import requirement is met.
