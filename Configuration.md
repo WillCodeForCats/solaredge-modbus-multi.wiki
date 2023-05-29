@@ -1,6 +1,8 @@
 **Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. When you have meters the RS485 meter Device ID does not conflict with the inverter's Device ID because they are on different RS485 busses using different bus modes.
 
-Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not. 
+Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not.
+
+SolarEdge inverters only allows one Modbus/TCP connection at a time. Additional TCP connection attempts will result in a "connection refused" error. Other integrations that connect to the same inverter using Modbus/TCP must be disabled or removed.
 
 ## Enabling Modbus/TCP
 ### For SetApp inverters without LCD
@@ -56,20 +58,17 @@ You can configure the Leader inverter address with the "Inverter Modbus Address 
 
 Meters will be automatically detected by default. If you want to enable battery auto-detection, configure the integration after adding it (see Integration Configuration Options).
 
+**Important: SolarEdge inverters only allows one Modbus/TCP connection at a time.** Other integrations that connect to the same inverter using Modbus/TCP must be disabled or removed. Additional TCP connection attempts will result in a "connection refused" error. You can use multiple instances of `solaredge-modbus-multi` as long as the *Keep Modbus Connection Open* option is disabled and the polling interval is greater than 10 seconds.
+
 ## Integration Configuration Options
 After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
 
 <img width="314" alt="Screen Shot 2022-06-10 at 5 46 27 PM" src="https://user-images.githubusercontent.com/48533968/173166027-80e876c9-4d3f-47b7-9370-01f5fc423e7c.png">
 
-<img width="415" alt="Screenshot 2023-03-12 at 2 19 04 PM" src="https://user-images.githubusercontent.com/48533968/224574410-8bd257f1-40f5-43c0-93c3-1d6897971ab2.png">
+<img width="413" alt="Screenshot 2023-05-29 at 7 38 24 AM" src="https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/48533968/c268b7fd-2d71-4310-9a9e-52b159fdbd8a">
 
 ### Polling Frequency
 Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
-
-### Single Device Entity
-This option changes the presentation of static device information. Default is enabled.
-
-The `_device` entity contains attributes with device information. When this option is disabled, some information will be presented as individual sensor entities. Disabling this option is depreciated and will be removed in release v2.3.0.
 
 ### Keep Modbus Connection Open
 When enabled, this option will tell the integration to try and hold the connection to the inverter open at all times. The default is to close the connection after a polling cycle completes.
@@ -82,9 +81,7 @@ Automatically look for and add meter devices on start up. Default is enabled.
 ### Auto-Detect Batteries
 Automatically look for and add battery devices on start up. Default is disabled.
 
-Battery registers are not officially supported by SolarEdge. Use at your own risk!
-
-If you enable this and your batteries don't show up, read [Known Issues: Not All Inverters Support Battery Data](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#not-all-inverters-support-battery-data)
+Battery registers are not officially supported by SolarEdge. If you enable this and your batteries aren't detected, read [Known Issues: Not All Inverters Support Battery Data](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#not-all-inverters-support-battery-data)
 
 ### Power Control Options
 This option allows enabling storage controls and site limit controls.
