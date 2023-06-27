@@ -50,3 +50,5 @@
         title: I1 Site Limits
         show_header_toggle: false
 ```
+
+![Dashboard for controls](https://github.com/WillCodeForCats/solaredge-modbus-multi/blob/main/doc/example_controls.png)
