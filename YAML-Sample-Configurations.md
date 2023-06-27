@@ -19,7 +19,7 @@
         title: I1 Storage Control
       - type: entities
         entities:
-          - entity: select.solaredge_i1_storage_command_mode_2
+          - entity: select.solaredge_i1_storage_command_mode
             name: Command Mode
           - entity: number.solaredge_i1_storage_command_timeout
             name: Command Timeout
