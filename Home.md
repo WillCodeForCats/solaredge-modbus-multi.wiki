@@ -1,8 +1,8 @@
-# SolarEdge Modbus Multi Device
+# SolarEdge Modbus Multi Integration
 
-Home Assistant integration `solaredge-modbus-multi` was designed for SolarEdge inverters using Modbus/TCP. It supports single inverters, multiple inverters, meters, batteries, and many other improvements over other integrations that didn't work well with a multi-device setup.
+Home Assistant integration `solaredge-modbus-multi` supports SolarEdge inverters with Modbus/TCP local polling. It works with single inverters, multiple inverters, meters, batteries, and many other improvements over other integrations that didn't work well with a multi-device setup.
 
-It is designed to communicate locally using Modbus/TCP where you have a single Leader (Master) inverter connected with one or more Follower (Slave) inverters chained using the RS485 bus. Inverters can have up to three meters and two batteries.
+It is designed to communicate locally using Modbus/TCP where you have a single Leader (Master) inverter connected with one or more Follower (Slave) inverters chained using the RS485 bus. Each inverter can connect to three meters and two batteries.
 
 Simple single inverter setups are fully supported - multiple devices is a feature, not a requirement.
 
@@ -11,13 +11,15 @@ Simple single inverter setups are fully supported - multiple devices is a featur
 * Meter support for 1 to 3 meters per inverter.
 * Battery support for 1 or 2 batteries per inverter.
 * Automatically detects meters and batteries.
+* Supports site limit and storage controls.
 * Supports Three Phase Inverters with Synergy Technology.
 * Polling frequency configuration option (1 to 86400 seconds).
 * Configurable starting inverter device ID.
-* Connects using Modbus/TCP - no cloud dependencies.
+* Connects locally using Modbus/TCP - no cloud dependencies.
 * Informational sensor for device and its attributes
 * Supports status and error reporting sensors.
 * User friendly configuration through Config Flow.
+
 
 ## More Features
 * Complete device and entity category support in Home Assistant.
