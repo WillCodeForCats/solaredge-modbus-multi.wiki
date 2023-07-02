@@ -65,7 +65,7 @@ Meters will be automatically detected by default. If you want to enable battery 
 ## Integration Configuration Options
 After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
 
-<img width="314" alt="Screen Shot 2022-06-10 at 5 46 27 PM" src="https://user-images.githubusercontent.com/48533968/173166027-80e876c9-4d3f-47b7-9370-01f5fc423e7c.png">
+<img width="847" alt="Screenshot 2023-07-01 at 8 34 55 PM" src="https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/48533968/76081e39-d0c0-412b-b928-ecf0b1d21684">
 
 <img width="413" alt="Screenshot 2023-05-29 at 7 38 24 AM" src="https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/48533968/c268b7fd-2d71-4310-9a9e-52b159fdbd8a">
 
