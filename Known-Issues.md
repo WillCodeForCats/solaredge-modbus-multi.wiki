@@ -1,3 +1,8 @@
+### SolarEdge Inverters Only Support One Connection
+SolarEdge inverters only support one Modbus/TCP connection at a time. Additional attempts to connect to the inverter will fail until the last connection is closed.
+
+Other users have reported using proxies as a workaround, but this integration is not tested with proxies.
+
 ### Incorrect or Missing Battery Values
 
 If you are seeing incorrect values for battery data or sensors that were previously working started to show as unavailable, you may need to power cycle your battery and inverter to re-sync or reestablish communications with the battery.
