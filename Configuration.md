@@ -118,6 +118,4 @@ This option enables commands related to export sites limits and production site 
 ### Inverter Command Delay
 After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command, which will cause entities to become unavailable until the next successful read.
 
-Default: 3 seconds. Valid range: 1 to 10 seconds.
-
-Starting with v2.4.0 the command delay setting is being removed and should be handled automatically.
+Default: 0 seconds. Valid range: 1 to 60 seconds.
