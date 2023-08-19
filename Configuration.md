@@ -116,6 +116,6 @@ This option enables commands related to battery storage. The default is disabled
 This option enables commands related to export sites limits and production site limits. The default is disabled.
 
 ### Inverter Command Delay
-After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command, which will cause entities to become unavailable until the next successful read.
+After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command , which will cause entities to become unavailable, or may return bad data while processing a command.
 
 Default: 0 seconds. Valid range: 1 to 60 seconds.
