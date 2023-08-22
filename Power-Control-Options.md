@@ -42,7 +42,7 @@ Use PV production for self-consumption, then charge/discharge battery as needed 
 
 **Disabled**
 
-Site Limit is not used to control export or production.
+Site Limit is not used to control export or production. i1_site_limit will be greyed out and in the entity-list it will be shown as unavailable until you select one of the values below for Limit Control Mode.
 
 **Export Control (Export/Import Meter)**
 
