@@ -2,7 +2,7 @@ When an inverter goes offline (returns an error, incomplete read, timeout, or ot
 
 This is a template issue that needs to be modified to check the entity is numeric, add a default value, or possibly add `availability_template` to it. _(Note: the integration author does not use templates so these suggestions should be tested and/or updated then remove this note.)_
 
-### Use states() rounded flag
+# Use states() rounded flag
 When you see an error like this:
 
 `2023-08-11 22:57:25.547 ERROR (MainThread) [homeassistant.helpers.template_entity] TemplateError('ValueError: Template error: round got invalid input 'unavailable' when rendering template '{{ states('sensor.solaredge_b1_state_of_energy') | round(0) }}' but no default was specified') while processing template 'Template<template=({{ states('sensor.solaredge_b1_state_of_energy') | round(0) }}) renders=786>' for attribute '_attr_native_value' in entity 'sensor.battery_in_percent'`
@@ -13,7 +13,7 @@ Instead of using `round()` use the rounded flag like this:
 
 Using the rounded flag not only avoids the use of `round(0)`, but also applies the entity the default precision setting.
 
-### Use availability_template
+# Use availability_template
 Use availability templates to flag templates as unavailable. Without an availability template, template sensors assume always available.
 
 https://www.home-assistant.io/integrations/template/
