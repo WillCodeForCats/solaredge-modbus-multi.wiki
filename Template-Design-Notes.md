@@ -16,7 +16,7 @@ Using the rounded flag not only avoids the use of `round(0)`, but also applies t
 # Use availability_template
 Use availability templates to flag templates as unavailable. Without an availability template, template sensors assume always available.
 
-https://www.home-assistant.io/integrations/template/
+https://www.home-assistant.io/integrations/template/#availability_template
 
 https://www.home-assistant.io/docs/configuration/templating/#states
 
