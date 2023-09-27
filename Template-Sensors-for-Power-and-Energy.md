@@ -1,6 +1,6 @@
 # Background
 
-In Solaredge systems consisting of batteries and meters, the raw values reported by these sensors does now align exactly with useful metrics, such as load consumption, solar generation, etc. These must be calculated from the raw values with templated sensors, however, these sensors will be different depending on the exact system configuration. This page captures the necessary background and template sensor configurations for various configurations in order to populate a [Tesla Style Power Card](https://github.com/reptilex/tesla-style-solar-power-card)
+In Solaredge systems consisting of batteries and meters, the raw values reported by these sensors does not align exactly with useful metrics, such as load consumption, solar generation, etc. These must be calculated from the raw values with templated sensors, however, these sensors will be different depending on the exact system configuration. This page captures the necessary background and template sensor configurations for various configurations in order to populate a [Tesla Style Power Card](https://github.com/reptilex/tesla-style-solar-power-card)
 
 Templated sensors should be entered in your configuration.yaml file, and the templates reloaded.
 
