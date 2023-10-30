@@ -103,6 +103,7 @@ Site Limit is not used to control export or production. i1_site_limit will be gr
 **Export Control (Export/Import Meter)**
 
 ![image](https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/79175134/f7037f13-e348-4e85-8248-aff55f26662f)
+
 ![image](https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/79175134/7487bf78-d7ab-4cda-b07e-d41a3acdcdd5)
 
 The Site Limit is an export control using a Export/Import Meter for feedback. _Requires an external export/import meter._
@@ -157,7 +158,7 @@ The system will not start production until the minimum import requirement is met
 
 ![image](https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/79175134/ccc5efa5-ee25-4e33-9c66-0281e6d6d231)
 
-**Percent of Productions
+**Percent of Production**
 
 ![image](https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/79175134/afc918b0-6207-4162-8fa5-5b2fd95ce611)
 
