@@ -33,6 +33,8 @@ Reference: [Discussion #298](https://github.com/WillCodeForCats/solaredge-modbus
 
 ### Third Battery Not Supported with Modbus
 
+**UPDATE**: Battery 3 is known to work on inverter firmware version 4.17.218. Support for B3 was added in [Pull Request #508](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/508)
+
 The modbus interface only defines two batteries per inverter. If you have a third battery it can't be integrated using modbus.
 
 Integrating a third battery with modbus will require SolarEdge to extend their modbus support.
