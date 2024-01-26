@@ -31,13 +31,13 @@ Meters configured for dual function in SetApp (such as Production + E/I) will on
 
 Reference: [Discussion #298](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/298)
 
-### Third Battery Not Supported with Modbus
+### More Than Three Batteries
 
 **UPDATE**: Battery 3 is known to work on inverter firmware version 4.17.218. Support for B3 was added in [Pull Request #508](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/508)
 
-The modbus interface only defines two batteries per inverter. If you have a third battery it can't be integrated using modbus.
+The modbus interface defines two batteries per inverter. The third battery register is undocumented but demonstrated to work.
 
-Integrating a third battery with modbus will require SolarEdge to extend their modbus support.
+Integrating additional batteries with modbus will require SolarEdge to extend their modbus support.
 
 ### Battery Energy
 
