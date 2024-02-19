@@ -1,3 +1,8 @@
+### Timeouts with Keep Modbus Connection Open Option
+Using the "Keep Modbus Connection Open" option may cause timeout errors with the inverter over time.
+
+The default for this option is disabled.
+
 ### SolarEdge Inverters Only Support One Connection
 SolarEdge inverters only support one Modbus/TCP connection at a time. Additional attempts to connect to the inverter will fail until the last connection is closed.
 
