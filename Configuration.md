@@ -119,3 +119,35 @@ This option enables commands related to export sites limits and production site 
 After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command , which will cause entities to become unavailable, or may return bad data while processing a command.
 
 Default: 0 seconds. Valid range: 1 to 60 seconds.
+
+## Advanced Configuration with YAML
+
+The `solaredge-modbus-multi` supports some settings in `configuration.yaml` for advanced users.
+
+**Changing these settings is not supported.** The defaults work for a majority of cases. If you have problems after changing these settings you will be asked to remove them from your config.
+
+These are the options available for YAML configuration with default values:
+```
+solaredge_modbus_multi:
+  retry:
+    time: 800  # First attempt in milliseconds.
+    ratio: 3  # Time multiplier between each attempt.
+    limit: 5  # Number of attempts before failing.
+  modbus:
+    timeout: 3  # Timeout for a request, in seconds.
+    reconnect_delay: 0   # Minimum in seconds.milliseconds before reconnecting.
+    reconnect_delay_max: 3.0  # Maximum in seconds.milliseconds before reconnecting.
+    retry_on_empty: false  # Retry on empty response.
+```
+
+For example, if you want to change the retry logic to retry up to 15 times at a fixed interval of 10 seconds (up to 2.5 minutes before changing to unavailable state) you would use settings like this:
+
+```
+solaredge_modbus_multi:
+  retry:
+    time: 10000 
+    ratio: 1
+    limit: 15
+```
+
+These settings could be changed in `config.py` but placing them in YAML config allows changes to be persistent across updates. These settings are not in the configuration options UI because changing these (intentionally or accidentally) can easily cause undesirable results.
