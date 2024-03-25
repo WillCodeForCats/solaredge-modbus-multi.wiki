@@ -8,6 +8,9 @@ SolarEdge inverters only support one Modbus/TCP connection at a time. Additional
 
 Other users have reported using proxies as a workaround, but this integration is not tested with proxies.
 
+### Strings Only Support 32 Characters
+Most string values only support up to a maximum of 32 characters (modbus limitation). This can sometimes cause the full string to be shortened, which is commonly seen on battery firmware versions.
+
 ### Incorrect or Missing Battery Values
 
 If you are seeing incorrect values for battery data or sensors that were previously working started to show as unavailable, you may need to power cycle your battery and inverter to re-sync or reestablish communications with the battery.
