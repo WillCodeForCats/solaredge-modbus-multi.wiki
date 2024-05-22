@@ -39,14 +39,6 @@ Meters configured for dual function in SetApp (such as Production + E/I) will on
 
 Reference: [Discussion #298](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/298)
 
-### More Than Three Batteries
-
-**UPDATE**: Battery 3 is known to work on inverter firmware version 4.17.218. Support for B3 was added in [Pull Request #508](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/508)
-
-The modbus interface defines two batteries per inverter. The third battery register is undocumented but demonstrated to work.
-
-Integrating additional batteries with modbus will require SolarEdge to extend their modbus support.
-
 ### Battery Energy
 
 The energy counters for battery energy import (charging) and export (discharging) will reset to zero when used with LG or BYD batteries, which can cause unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which means they should never reset to zero, however LG and BYD batteries do not provide lifetime charge/discharge data.
@@ -59,6 +51,14 @@ References:
 * [Issue #118](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/118) and [Pull Request #122](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/122)
 * [Discussion #175](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/175) and [Pull Request #177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)
 * SolarEdge Monitoring Server API, Page 30: https://www.solaredge.com/sites/default/files/se_monitoring_api.pdf
+
+### More Than Three Batteries
+
+**UPDATE**: Battery 3 is known to work on inverter firmware version 4.17.218. Support for B3 was added in Release [v2.4.9](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.4.9) and newer. ([Pull Request #508](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/508))
+
+The modbus interface defines two batteries per inverter. The third battery register is undocumented but demonstrated to work.
+
+Integrating additional batteries with modbus will require SolarEdge to extend their modbus support.
 
 ### Service Calls with pyscript Custom Integration
 
