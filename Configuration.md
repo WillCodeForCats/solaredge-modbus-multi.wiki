@@ -93,10 +93,13 @@ Warning: The Power Control Options can violate utility agreements, alter your ut
 ## Battery Options
 Additional options for batteries are available when Auto-Detect Batteries is enabled.
 
-<img width="414" alt="Screenshot 2023-03-12 at 2 19 14 PM" src="https://user-images.githubusercontent.com/48533968/224574461-9097082d-bdf7-42a7-aa95-b2bd4e66b08f.png">
+<img width="407" alt="Screenshot 2024-05-22 at 11 09 28" src="https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/48533968/d8373af6-de8a-49f0-b5a9-ef4c4840bbbf">
 
 ### Allow Battery Energy to Reset
 This option is used with batteries that do not treat battery energy import and export as lifetime counters. When enabled, this option allows battery energy to go backwards or reset to zero. For more information see: [Known Issues -> Battery Energy](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#battery-energy). The default is disabled.
+
+### Update Cycles to Reset Battery Energy
+This number of polling intervals must pass before a battery energy value is allowed to reset. A value of `0` means immediately.
 
 ### Battery Rating Adjustment
 Some batteries may report some values that are higher than their rated (nameplate) values. Setting this option allows related sensors to display values over the rated values in validation checks.
