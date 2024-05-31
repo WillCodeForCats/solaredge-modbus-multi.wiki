@@ -31,37 +31,37 @@ The diagram shows the system components, and the sensors that we have available 
 
 The following template sensors determine the power flows in a style `Power - <from> - <to>` and sources / sinks in the style `Power - <name>`.
 ```
-template:                                                                       
-  - sensor:                                                                     
-      - name: "Power - Solar Generation"                                        
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
+template:
+  - sensor:
+      - name: "Power - Solar Generation"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         # DC power from inverter
         state: "{{ float(states('sensor.solaredge_i1_dc_power'), 0) }}"
         availability: "{{ has_value('sensor.solaredge_i1_dc_power') }}"
-                                                                                                
-      - name: "Power - Consumption"                                    
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"        
+
+      - name: "Power - Consumption"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         # The net of inverter and grid power
         state: "{{ float(states('sensor.solaredge_i1_ac_power'), 0) - float(states('sensor.solaredge_m1_ac_power'), 0) }}"
         availability: "{{ has_value('sensor.solaredge_i1_ac_power') and has_value('sensor.solaredge_m1_ac_power') }}"
 
-      - name: "Power - Grid - Load"                                             
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
+      - name: "Power - Grid - Load"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         state: "{{ min([float(states('sensor.solaredge_m1_ac_power'), 0), 0]) | abs() }}"
         availability: "{{ has_value('sensor.solaredge_m1_ac_power') }}"
       - name: "Power - PV - Grid"
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
-        state: "{{ max([float(states('sensor.solaredge_m1_ac_power'), 0), 0]) | abs() }}"    
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
+        state: "{{ max([float(states('sensor.solaredge_m1_ac_power'), 0), 0]) | abs() }}"
         availability: "{{ has_value('sensor.solaredge_m1_ac_power') }}"
-      - name: "Power - PV - Load"                                               
+      - name: "Power - PV - Load"
         unit_of_measurement: "W"
         device_class: "power"
         state_class: "measurement"
@@ -115,94 +115,94 @@ The diagram shows the system components, and the sensors that we have available 
 
 The following template sensors determine the power flows in a style `Power - <from> - <to>` and sources / sinks in the style `Power - <name>`.
 ```
-template:                                                                       
-  - sensor:                                                                     
-      - name: "Power - Battery Charging"                                        
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
+template:
+  - sensor:
+      - name: "Power - Battery Charging"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         state: "{{ max([float(states('sensor.solaredge_b1_dc_power'), 0), 0]) | abs() }}"
         availability: "{{ has_value('sensor.solaredge_b1_dc_power') }}"
       - name: "Power - Battery Discharging"
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         state: "{{ min([float(states('sensor.solaredge_b1_dc_power'), 0), 0]) | abs() }}"
         availability: "{{ has_value('sensor.solaredge_b1_dc_power') }}"
-                                                                                
-      - name: "Power - Grid Import"                                             
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
+
+      - name: "Power - Grid Import"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         state: "{{ min([float(states('sensor.solaredge_m1_ac_power'), 0), 0]) | abs() }}"
         availability: "{{ has_value('sensor.solaredge_m1_ac_power') }}"
-      - name: "Power - Grid Export"                                             
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
+      - name: "Power - Grid Export"
+        unit_of_measurement: "W"
+        device_class: "power"
         state_class: "measurement"
         state: "{{ max([float(states('sensor.solaredge_m1_ac_power'), 0), 0]) | abs() }}"
         availability: "{{ has_value('sensor.solaredge_m1_ac_power') }}"
-                                                                                
-      - name: "Power - Solar Generation"                                        
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
+
+      - name: "Power - Solar Generation"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         # The net of DC power from inverter and battery, only if this is positive
         state: "{{ max([float(states('sensor.solaredge_i1_dc_power'), 0) + float(states('sensor.solaredge_b1_dc_power'), 0), 0]) }}"
         availability: "{{ has_value('sensor.solaredge_i1_dc_power') and has_value('sensor.solaredge_b1_dc_power') }}"
-                                                                                
-      - name: "Power - Consumption"                                             
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
-        # The net of inverter and grid power                                    
+
+      - name: "Power - Consumption"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
+        # The net of inverter and grid power
         state: "{{ float(states('sensor.solaredge_i1_ac_power'), 0) - float(states('sensor.solaredge_m1_ac_power'), 0) }}"
         availability: "{{ has_value('sensor.solaredge_i1_ac_power') and has_value('sensor.solaredge_m1_ac_power') }}"
 
 
-      - name: "Power - PV - Battery"                                            
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
-        # Battery power less anything coming from the grid, always positive     
+      - name: "Power - PV - Battery"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
+        # Battery power less anything coming from the grid, always positive
         state: "{{ max([float(states('sensor.solaredge_b1_dc_power'), 0) + min([float(states('sensor.solaredge_i1_dc_power'), 0), 0]), 0]) }}"
         availability: "{{ has_value('sensor.solaredge_b1_dc_power') and has_value('sensor.solaredge_i1_dc_power') }}"
       - name: "Power - PV - Load"
-        unit_of_measurement: "W"                                                
+        unit_of_measurement: "W"
         device_class: "power"
-        state_class: "measurement"                                              
+        state_class: "measurement"
         # What is being generated less what is going to the battery and what is being exported, always positive.
         state: "{{ max([float(states('sensor.power_solar_generation'), 0) - float(states('sensor.power_pv_battery'), 0) - float(states('sensor.power_grid_export'), 0), 0]) }}"
         availability: "{{ has_value('sensor.power_solar_generation') and has_value('sensor.power_pv_battery') }}"
       - name: "Power - PV - Grid"
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         # What is being generated less what is going to the battery and what is being consumed, always positive
         state: "{{ max([float(states('sensor.power_solar_generation'), 0) - float(states('sensor.power_pv_battery'), 0) - float(states('sensor.power_consumption'), 0), 0]) }}"
         availability: "{{ has_value('sensor.power_solar_generation') and has_value('sensor.power_pv_battery') and has_value('sensor.power_consumption') }}"
-                                                                                
-      - name: "Power - Grid - Load"                                             
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
+
+      - name: "Power - Grid - Load"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
         # What is being imported less anything going to the battery, always positive
         state: "{{ max([float(states('sensor.power_grid_import'), 0) + min([float(states('sensor.solaredge_i1_ac_power'), 0), 0]), 0]) }}"
         availability: "{{ has_value('sensor.power_grid_import') and has_value('sensor.solaredge_i1_ac_power') }}"
-      - name: "Power - Grid - Battery"                                          
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
-        # Grid -> Battery is I1 AC power, when negative                         
+      - name: "Power - Grid - Battery"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
+        # Grid -> Battery is I1 AC power, when negative
         # Battery -> Grid is what is being exported, if the battery is discharging
         state: "{{ max([-float(states('sensor.solaredge_i1_ac_power'), 0), 0]) - (float(states('sensor.power_grid_export'), 0) if float(states('sensor.solaredge_b1_dc_power'), 0) < 0 else 0) }}"
         availability: "{{ has_value('sensor.solaredge_i1_ac_power') and has_value('sensor.power_grid_export') }}"
 
-      - name: "Power - Battery - Load"                                          
-        unit_of_measurement: "W"                                                
-        device_class: "power"                                                   
-        state_class: "measurement"                                              
-        # What is being discharged minus what is being exported, if positive    
+      - name: "Power - Battery - Load"
+        unit_of_measurement: "W"
+        device_class: "power"
+        state_class: "measurement"
+        # What is being discharged minus what is being exported, if positive
         state: "{{ max([float(states('sensor.power_battery_discharging'), 0) - float(states('sensor.power_grid_export'), 0), 0]) }}"
         availability: "{{ has_value('sensor.power_battery_discharging') and has_value('sensor.power_grid_export') }}"
 ```
