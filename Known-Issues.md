@@ -43,7 +43,7 @@ Reference: [Discussion #298](https://github.com/WillCodeForCats/solaredge-modbus
 
 The energy counters for battery energy import (charging) and export (discharging) will reset to zero when used with LG or BYD batteries, which can cause unreliable data collection or lost statistics. These data points are documented as "Lifetime Import/Export Energy Counter" which means they should never reset to zero, however LG and BYD batteries do not provide lifetime charge/discharge data. SolarEdge Energy Bank batteries have been reported to use lifetime counters correctly.
 
-Batteries may also return unreliable energy data that is not a constantly increasing energy value.
+Batteries may also return unreliable energy data that is not a constantly increasing energy value. SolarEdge Home Battery 48V are known to have this problem (at least until firmware version DCDC 3.3.9).
 
 There is no fix for this issue since it is a hardware (battery controller) issue or inverter firmware issue that SolarEdge needs to fix.
 
