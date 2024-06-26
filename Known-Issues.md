@@ -47,7 +47,7 @@ Batteries may also return unreliable energy data that is not a constantly increa
 
 There is no fix for this issue since it is a hardware (battery controller) issue or inverter firmware issue that SolarEdge needs to fix.
 
-Starting with [Release v2.2.7-pre.5](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.2.7-pre.5) (PR [#177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)) an option was added to allow battery energy counters to reset to zero. The default is disabled which assumes the proper behavior for a lifetime energy counter. Enabling this option may be required if you are using an LG or BYD battery. [Release v2.3.4-pre.3](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.3.4-pre.3) added a new option to only allow energy to reset (or go backwards) after N number of polling cycles.
+Starting with [Release v2.2.7](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.2.7) (PR [#177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)) an option was added to allow battery energy counters to reset to zero. The default is disabled which assumes the proper behavior for a lifetime energy counter. Enabling this option may be required if you are using a battery system or inverter firmware version with unreliable energy values. [Release v2.3.4](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.3.4) added a new option to only allow energy to reset (or go backwards) after N number of polling cycles.
 
 Users have reported using an Integration helper (Riemann sum integral sensor) to approximate battery energy from unreliable data.
 
