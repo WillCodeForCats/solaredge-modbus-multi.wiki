@@ -140,7 +140,6 @@ solaredge_modbus_multi:
     timeout: 3  # Timeout for a request, in seconds.
     reconnect_delay: 0   # Minimum in seconds.milliseconds before reconnecting.
     reconnect_delay_max: 3.0  # Maximum in seconds.milliseconds before reconnecting.
-    retry_on_empty: false  # Retry on empty response.
 ```
 
 For example, if you want to change the retry logic to retry up to 15 times at a fixed interval of 10 seconds (up to 2.5 minutes before changing to unavailable state) you would use settings like this:
