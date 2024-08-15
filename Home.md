@@ -6,6 +6,15 @@ It is designed to communicate locally using Modbus/TCP where you have a single L
 
 Simple single inverter setups are fully supported - multiple devices is a feature, not a requirement.
 
+## Installation
+Install with [HACS](https://hacs.xyz): Search for "SolarEdge Modbus Multi" in the default repository,
+
+OR
+
+Download the [latest release](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases) and copy the `solaredge_modbus_multi` folder into to your Home Assistant `config/custom_components` folder.
+
+After rebooting Home Assistant, this integration can be configured through the integration setup UI. It also supports options, repair issues, and reconfiguration through the user interface.
+
 ## Major Features
 * Inverter support for 1 to 32 SolarEdge inverters.
 * Meter support for 1 to 3 meters per inverter.
@@ -18,8 +27,7 @@ Simple single inverter setups are fully supported - multiple devices is a featur
 * Connects locally using Modbus/TCP - no cloud dependencies.
 * Informational sensor for device and its attributes
 * Supports status and error reporting sensors.
-* User friendly configuration through Config Flow.
-
+* User friendly: Config Flow, Options, Repair Issues, and Reconfiguration.
 
 ## More Features
 * Complete device and entity category support in Home Assistant.
