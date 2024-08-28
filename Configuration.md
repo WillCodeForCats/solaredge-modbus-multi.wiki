@@ -1,8 +1,8 @@
-**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. When you have meters the RS485 meter Device ID does not conflict with the inverter's Device ID because they are on different RS485 busses using different bus modes.
+_This documentation has been updated for Release v3.0.0 which supports a list of Device IDs._
 
-Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not.
+**Important: If you have more than one inverter chained as Leader/Followers, each one must have a different device IDs.** The Device IDs will be configured in the Inverter Device ID List in Home Assistant. The RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge Leader with one or more Followers. The default Device ID is `1`. Each inverter must have a unique Device ID for Modbus/TCP. The SolarEdge monitoring platform still works if there are duplicate Device IDs, but modbus will not.
 
-SolarEdge inverters only allows one Modbus/TCP connection at a time. Additional TCP connection attempts will result in a "connection refused" error. Other integrations that connect to the same inverter using Modbus/TCP must be disabled or removed.
+SolarEdge inverters only allows one Modbus/TCP connection at a time. Additional TCP connection attempts will result in a "connection refused" error. This integration polls by default and is compatible with other polling-type connections. Other integrations that open an exclusive connection must be disabled or removed. 
 
 ## Enabling Modbus/TCP
 ### For SetApp inverters without LCD
@@ -15,11 +15,9 @@ SolarEdge inverters only allows one Modbus/TCP connection at a time. Additional 
 This only needs to be done on the Leader (or single) inverter with the IP network connection.
 
 ## Inverter Configuration
-**Important: If you have more than one inverter, the inverters must have sequential unit IDs (i.e. 1, 2, 3, ...).** Either RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge leader/follower. When you have meters the RS485 meter Device ID does not conflict with the inverter's Device ID because they are on different RS485 busses using different bus modes.
+**Important: If you have more than one inverter chained as Leader/Followers, each one must have a different device IDs.** The Device IDs will be configured in the Inverter Device ID List in Home Assistant. The RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge Leader with one or more Followers. The default Device ID is `1`. Each inverter must have a unique Device ID for Modbus/TCP. The SolarEdge monitoring platform still works if there are duplicate Device IDs, but modbus will not.
 
-Each inverter must have a unique unit ID. The SolarEdge monitoring platform still works if there are duplicate unit IDs, but modbus will not.
-
-If you only have one inverter: the default Device ID is 1 and no other changes are required beyond enabling modbus.
+If you only have one inverter: the default Device ID is 1 and no other changes are required beyond enabling Modbus/TCP.
 
 ### On the Leader (or single) inverter
 
@@ -29,12 +27,12 @@ If you only have one inverter: the default Device ID is 1 and no other changes a
 
 ![Screenshot_20220702-171625_Chrome](https://user-images.githubusercontent.com/48533968/177020082-27b3ca14-b5d7-4fe0-bb92-a747328e22cf.png) ![Screenshot_20220702-172028_Chrome](https://user-images.githubusercontent.com/48533968/177020100-2def999f-782f-401b-8814-7fb8a143e629.png) ![Screenshot_20220702-172041_Chrome](https://user-images.githubusercontent.com/48533968/177020101-1fac1c64-278c-474f-851a-f6966ee62646.png)
 
-Make sure the Device ID of your second (or third, forth, etc. ) inverter is set correctly on the RS485 connection. Each inverter on the bus must have a unique Device ID. If your Leader inverter is Device ID 1, then the Follower inverters must start with Device ID 2 and increase by one. If the Device ID is not set correctly the inverters can still report data to SolarEdge, but will not work with Modbus/TCP or this integration.
+Each inverter on the bus must have a unique Device ID. If the Device ID is not set correctly the inverters can still report data to SolarEdge, but will not work with Modbus/TCP.
 
 Depending on the firmware version of your inverter it may read Master or Leader for the first inverter, and Slave or Follower for additional inverters.
 
 ### Meter Settings
-The RS485 meter Device ID does not conflict with any inverter's Device ID because they are on different RS485 busses. The SolarEdge meter ships with default ID 2.
+The RS485 meter Device ID does not conflict with an inverter's Device ID when they are on different RS485 busses. The SolarEdge meter ships with default ID 2.
 
 ![Screenshot_20220702-171650_Chrome](https://user-images.githubusercontent.com/48533968/177020206-c76678c2-fc2d-49e2-b02f-406cf3a85cee.png)
 ![Screenshot_20220702-173918_Chrome](https://user-images.githubusercontent.com/48533968/177020357-6a4f33db-cdc9-478e-a53f-f49d944503d2.png)
@@ -50,32 +48,34 @@ Note that these inverters (like SE5000H) can also have Modbus/TCP enabled. To do
 
 In Home Assistant, add a new integration and search for "SolarEdge Modbus Multi".
 
-<img width="412" alt="Screen Shot 2022-07-02 at 5 53 49 PM" src="https://user-images.githubusercontent.com/48533968/177020396-4fd30107-b240-45f4-a0fb-c04a8d8e6fd5.png">
+<img width="477" alt="Screenshot 2024-08-28 at 10 37 26" src="https://github.com/user-attachments/assets/8d6d961c-38cf-40cd-b58e-4b12df1d7d38">
 
 Enter the IP address or host name of your inverter with Modbus/TCP enabled. The default port number is 1502.
 
-If you only have one inverter, leave "Number of Inverters" set to the default of 1. Otherwise, set this number to the total number of inverters in your Leader/Follower chain.
+The Inverter Device ID List accepts the following configurations:
 
-You can configure the Leader inverter address with the "Inverter Modbus Address (Device ID)" option when setting up the integration. This will be the starting Device ID if "Number of Inverters" is greater than 1. For example, if you configure the Device ID to 4 and Number of Inverters to 3, then your inverters will be addressed as IDs 4, 5, 6. The default is 1, which will address the inverters as 2, 3, 4, etc.
+* List: `1,2,3,4` or `1,3,10`
+* Range: `1-4` becomes `1,2,3,4`
+* Combination: `1-3,5,10` becomes `1,2,3,5,10`
+
+If you only have one inverter, leave it at the default setting of `1`. Otherwise, set this to the Device IDs in your Leader/Follower chain.
 
 Meters will be automatically detected by default. If you want to enable battery auto-detection, configure the integration after adding it (see Integration Configuration Options).
 
-**Important: SolarEdge inverters only allows one Modbus/TCP connection at a time.** Other integrations that connect to the same inverter using Modbus/TCP must be disabled or removed. Additional TCP connection attempts will result in a "connection refused" error. You can use multiple instances of `solaredge-modbus-multi` as long as the *Keep Modbus Connection Open* option is disabled and the polling interval is greater than 10 seconds.
+**Important: SolarEdge inverters only allows one Modbus/TCP connection at a time.** Other integrations that connect to the same inverter using Modbus/TCP must be disabled or removed. Additional TCP connection attempts will result in a "connection refused" error. You can use multiple instances of `solaredge-modbus-multi` as long as the *Keep Modbus Connection Open* option is disabled.
 
 ## Integration Configuration Options
 After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
 
 <img width="847" alt="Screenshot 2023-07-01 at 8 34 55 PM" src="https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/48533968/76081e39-d0c0-412b-b928-ecf0b1d21684">
 
-<img width="413" alt="Screenshot 2023-05-29 at 7 38 24 AM" src="https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/48533968/c268b7fd-2d71-4310-9a9e-52b159fdbd8a">
+<img width="417" alt="Screenshot 2024-08-28 at 10 37 53" src="https://github.com/user-attachments/assets/890e7e58-68ae-444a-b0de-07ce8a1a350e">
 
 ### Polling Frequency
 Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
 
 ### Keep Modbus Connection Open
-When enabled, this option will tell the integration to try and hold the connection to the inverter open at all times. The default is to close the connection after a polling cycle completes.
-
-If the polling interval is 10 seconds or less this option is automatically enabled.
+When enabled, this option will tell the integration to try and hold the connection to the inverter open at all times. The default is to close the connection after a polling cycle completes (recommended).
 
 ### Auto-Detect Meters
 Automatically look for and add meter devices on start up. Default is enabled.
@@ -85,10 +85,18 @@ Automatically look for and add battery devices on start up. Default is disabled.
 
 Battery registers are not officially supported by SolarEdge. If you enable this and your batteries aren't detected, read [Known Issues: Not All Inverters Support Battery Data](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#not-all-inverters-support-battery-data)
 
+### Auto-Detect Additional Entities
+This option tries to detect support for Dynamic Power Control and Grid Control settings on the inverters.
+
 ### Power Control Options
 This option allows enabling storage controls and site limit controls.
 
 Warning: The Power Control Options can violate utility agreements, alter your utility billing (i.e increase your bills if used improperly), may require special equipment to be installed (such as meters), and overwrite provisioning by SolarEdge or your installer. Use at your own risk!
+
+### Inverter Command Delay
+After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command , which will cause entities to become unavailable, or may return bad data while processing a command.
+
+Default: 0 seconds.
 
 ## Battery Options
 Additional options for batteries are available when Auto-Detect Batteries is enabled.
@@ -117,11 +125,6 @@ This option enables commands related to battery storage. The default is disabled
 
 ### Enable Site Limit Control
 This option enables commands related to export sites limits and production site limits. The default is disabled.
-
-### Inverter Command Delay
-After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command , which will cause entities to become unavailable, or may return bad data while processing a command.
-
-Default: 0 seconds. Valid range: 1 to 60 seconds.
 
 ## Advanced Configuration with YAML
 
