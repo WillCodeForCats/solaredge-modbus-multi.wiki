@@ -3,6 +3,11 @@ Using the "Keep Modbus Connection Open" option may cause timeout errors with the
 
 The default for this option is disabled.
 
+### Inverter Stops Responding During Startup or Setup
+Disable the option "Auto-Detect Additional Entities".
+
+SolarEdge has changed something in recent firmware that causes the inverter to hang with no response when requesting registers that it doesn't support. The old behavior would return an modbus error that we could detect.
+
 ### SolarEdge Inverters Only Support One Connection
 SolarEdge inverters only support one Modbus/TCP connection at a time. Additional attempts to connect to the inverter will fail until the last connection is closed.
 
