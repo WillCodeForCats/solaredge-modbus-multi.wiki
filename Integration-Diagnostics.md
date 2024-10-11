@@ -4,12 +4,14 @@ Integration diagnostics are supported to give you a snapshot of internal data wi
 
 Click on the integration menu from "Devices & Services" in Home Assistant, and choose "Download diagnostics".
 
-You can also enable/disable debug logging from this menu while the integration is running instead of editing the `configuration.yaml` file and reloading. However, using the debug logging menu option will not catch log messages from initialization process when the integration starts up successfully (it will work if the integration is stuck in an initialization error). If your issue requires logs during initialization you will still have to edit `configuration.yaml` and reload Home Assistant.
+You can also enable/disable debug logging from this menu while the integration is running. To get startup debug logs, run Reload after enable debug logs.
 
-**Debug logging in configuration.yaml**
+If your issue requires `pymodbus` debug logs you will have to edit `configuration.yaml` and reload Home Assistant.
+
+**Debug logging for pymodbus in configuration.yaml**
 ```
 logger:
     default: warning
     logs:
-        custom_components.solaredge_modbus_multi: debug
+        pymodbus: debug
 ```
