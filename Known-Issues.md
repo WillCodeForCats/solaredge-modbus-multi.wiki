@@ -22,9 +22,23 @@ If you are seeing incorrect values for battery data or sensors that were previou
 
 ### Meters connected with EnergyNet
 
-Meters connected wireless with "SolarEdge Energy Net" or "SolarEdge Home Network" do not appear to be supported with modbus. Documentation indicates they have a wired RS485 option, so it's recommended remove any wireless connections and try the wired communication option.
+Meters connected wireless with "SolarEdge Energy Net" or "SolarEdge Home Network" may not appear with modbus. Wired connection is always the most reliable, but wireless EnergyNet or Home Network may be suppoted on newer firmware versions.
 
-SolarEdge may support EnergyNet meters in the future: see [Issue #252](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/252)
+For more information see [Discussion #686](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/686) and [Issue #252](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/252).
+
+### Missing data on Meters with EnergyNet or Home Network
+
+Meters may be detected with zero or unavailable sensor data.
+
+Try restarting the inverter(s):
+
+1. Turn P/1/0 switch to 0 and wait until green LED starts blinking
+1. AC off
+1. Check that LEDs are off
+1. AC on
+1. P/1/0 switch back to 1
+
+See [Discussion #686](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/686) for more information.
 
 ### Not All Inverters Support Battery Data or Controls over Modbus
 
