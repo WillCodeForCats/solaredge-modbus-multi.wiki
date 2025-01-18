@@ -22,7 +22,7 @@ If you are seeing incorrect values for battery data or sensors that were previou
 
 ### Meters connected with EnergyNet
 
-Meters connected wireless with "SolarEdge Energy Net" or "SolarEdge Home Network" may not appear with modbus. Wired connection is always the most reliable, but wireless EnergyNet or Home Network may be suppoted on newer firmware versions.
+Meters connected wireless with "SolarEdge Energy Net" or "SolarEdge Home Network" may not appear with modbus. Wired connection is always the most reliable, but wireless EnergyNet or Home Network meter connections may be supported on newer firmware versions.
 
 For more information see [Discussion #686](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/686) and [Issue #252](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/252).
 
