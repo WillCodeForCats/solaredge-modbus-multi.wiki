@@ -10,7 +10,8 @@ Click on the integration menu from "Devices & Services" in Home Assistant, and c
 
 You can also enable/disable debug logging from this menu while the integration is running. 
 
-To get startup debug logs: turn on debug logging, reload the integration, then turn off. When debug logging is turned off it will download a log file.
+To get startup debug logs: turn on debug logging, reload the integration, then turn off. When debug logging is turned off it will download a log file that you can upload with your issue report.
+
 <img width="815" alt="Screenshot 2025-03-15 at 09 00 58" src="https://github.com/user-attachments/assets/8d445db4-494c-423d-821a-b1200809cd4a" />
 
 # Debug logging for pymodbus in configuration.yaml
