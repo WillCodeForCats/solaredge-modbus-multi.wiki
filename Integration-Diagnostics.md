@@ -1,14 +1,22 @@
-<img width="312" align="left" alt="Screenshot 2023-05-10 at 8 54 41 AM" src="https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/48533968/0362c2dc-9763-4d28-a491-b82fe05a76be">
+# Integration diagnostics
 
-Integration diagnostics are supported to give you a snapshot of internal data without having to use debug logs. This snapshot and download a JSON file with internal data from the integration.
+Integration diagnostics give you a snapshot of internal data without having to use debug logs. This snapshot will download a JSON file with internal data from the integration. You must upload this diagnostic file with all issue reports.
 
-Click on the integration menu from "Devices & Services" in Home Assistant, and choose "Download diagnostics".
+Click on the integration menu from "Devices & Services" in Home Assistant, and choose "Download diagnostics" from the hub menu. 
 
-You can also enable/disable debug logging from this menu while the integration is running. To get startup debug logs, run Reload after enable debug logs.
+<img width="753" alt="Screenshot 2025-03-15 at 09 11 24" src="https://github.com/user-attachments/assets/a32056ab-dff5-4823-816e-2b5b700edc29" />
 
-If your issue requires `pymodbus` debug logs you will have to edit `configuration.yaml` and reload Home Assistant.
+# Debug logging for the integration
 
-**Debug logging for pymodbus in configuration.yaml**
+You can also enable/disable debug logging from this menu while the integration is running. 
+
+To get startup debug logs: turn on debug logging, reload the integration, then turn off. When debug logging is turned off it will download a log file.
+<img width="815" alt="Screenshot 2025-03-15 at 09 00 58" src="https://github.com/user-attachments/assets/8d445db4-494c-423d-821a-b1200809cd4a" />
+
+# Debug logging for pymodbus in configuration.yaml
+
+If your issue requires `pymodbus` debug logs you will have to edit `configuration.yaml` and reload Home Assistant. This is rarely needed and increases the log size.
+
 ```
 logger:
     default: warning
