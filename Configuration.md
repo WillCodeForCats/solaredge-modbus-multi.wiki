@@ -106,6 +106,8 @@ Additional options for batteries are available when Auto-Detect Batteries is ena
 ### Allow Battery Energy to Reset
 This option is used with batteries that do not treat battery energy import and export as lifetime counters. When enabled, this option allows battery energy to go backwards or reset to zero. For more information see: [Known Issues -> Battery Energy](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#battery-energy). The default is disabled.
 
+If battery energy values go backwards (current poll value is less than previous polled value), the warning messages `Battery Import Energy went backwards` or `Battery Export Energy went backwards` will be logged. When this option is disabled the affected entities will change to unavailable state until the polled value is equal to or greater than the previous value. If it is enabled the backwards polled value will be displayed.
+
 ### Update Cycles to Reset Battery Energy
 This number of polling intervals must pass before a battery energy value is allowed to reset. A value of `0` means immediately.
 
