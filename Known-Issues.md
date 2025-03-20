@@ -75,6 +75,8 @@ References:
 * [Discussion #175](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/175) and [Pull Request #177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)
 * SolarEdge Monitoring Server API, Page 30: https://www.solaredge.com/sites/default/files/se_monitoring_api.pdf
 
+If battery energy values go backwards (current poll value is less than previous polled value), the warning messages `Battery Import Energy went backwards` or `Battery Export Energy went backwards` will be logged.
+
 ### More Than Three Batteries
 
 **UPDATE**: Battery 3 is known to work on inverter firmware version 4.17.218. Support for B3 was added in Release [v2.4.9](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.4.9) and newer. ([Pull Request #508](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/508))
