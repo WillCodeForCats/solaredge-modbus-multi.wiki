@@ -77,14 +77,6 @@ References:
 
 If battery energy values go backwards (current poll value is less than previous polled value), the warning messages `Battery Import Energy went backwards` or `Battery Export Energy went backwards` will be logged.
 
-### More Than Three Batteries
-
-**UPDATE**: Battery 3 is known to work on inverter firmware version 4.17.218. Support for B3 was added in Release [v2.4.9](https://github.com/WillCodeForCats/solaredge-modbus-multi/releases/tag/v2.4.9) and newer. ([Pull Request #508](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/508))
-
-The modbus interface defines two batteries per inverter. The third battery register is undocumented but demonstrated to work.
-
-Integrating additional batteries with modbus will require SolarEdge to extend their modbus support.
-
 ### Service Calls with pyscript Custom Integration
 
 Add the optional parameter `blocking=True` to service calls for proper function.
