@@ -28,7 +28,7 @@ For more information see [Discussion #686](https://github.com/WillCodeForCats/so
 
 ### Missing data on Meters with EnergyNet or Home Network
 
-Meters may be detected with zero or unavailable sensor data.
+Meters may be detected with zero or unavailable sensor data. In your diagnostic file or debug logs this will appear as meter data with values of `0x0` or `-0x8000` returned from the inverter.
 
 Try restarting the inverter(s):
 
