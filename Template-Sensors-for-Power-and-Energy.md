@@ -117,29 +117,6 @@ The following template sensors determine the power flows in a style `Power - <fr
 ```
 template:
   - sensor:
-    - name: tuer_wohnzimmer_eg
-      state: "{% if is_state('sensor.tur_wohnzimmer_eg_state', 'open') %}Offen{% else %}Geschlossen{% endif %}"
-    - name: tuer_wohnzimmer_kg
-      state: "{% if is_state('sensor.tur_wohnzimmer_eg_state', 'open') %}Offen{% else %}Geschlossen{% endif %}"
-    - name: Offene Fenster
-      unique_id: "offene_fenster"
-      state: "{{ expand('binary_sensor.allefenster') | selectattr('state','eq','on') | list | count }}"
-      attributes:
-        Sensor: >-
-          {% set entities = expand('binary_sensor.allefenster') | selectattr('state','eq','on') | map(attribute='name') | list | join(', ')  %}
-          {%- for s in entities -%}
-          {{ s }}
-          {%- endfor %}
-    - name: Offene Türen
-      unique_id: "offene_tueren"
-      state: "{{ expand('binary_sensor.alletueren') | selectattr('state','eq','on') | list | count }}"
-      attributes:
-        Sensor: >-
-          {% set entities = expand('binary_sensor.alletueren') | selectattr('state','eq','on') | map(attribute='name') | list | join(', ')  %}
-          {%- for s in entities -%}
-          {{ s }}
-          {%- endfor %}
-          
   #PV Templates Sensor
     - name: "Power - Battery Charging"
       unit_of_measurement: "W"
