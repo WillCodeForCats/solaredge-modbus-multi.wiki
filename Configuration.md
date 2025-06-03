@@ -143,7 +143,8 @@ solaredge_modbus_multi:
     limit: 5  # Number of attempts before failing.
   modbus:
     timeout: 3  # Timeout for a request, in seconds.
-    reconnect_delay: 0   # Minimum in seconds.milliseconds before reconnecting.
+    retries: 3  # Max number of retries per request.
+    reconnect_delay: 0.0   # Minimum in seconds.milliseconds before reconnecting.
     reconnect_delay_max: 3.0  # Maximum in seconds.milliseconds before reconnecting.
 ```
 
