@@ -4,6 +4,8 @@ In Solaredge systems consisting of batteries and meters, the raw values reported
 
 Templated sensors should be entered in your configuration.yaml file, and the templates reloaded.
 
+Also see this forum post: https://community.home-assistant.io/t/solaredge-modbus-configuration-for-single-inverter-and-battery/464084
+
 ## Single inverter, Single Import / Export meter
 The diagram shows the system components, and the sensors that we have available natively from the integration. Arrow indicates positive flow.
 ```
