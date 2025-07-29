@@ -14,6 +14,8 @@ SolarEdge inverters only allows one Modbus/TCP connection at a time. Additional 
 
 This only needs to be done on the Leader (or single) inverter with the IP network connection.
 
+**IMPORTANT: The integration must connect to the inverter within 2 minutes the first time you enable Modbus/TCP.** After this the port will remain open. If you wait longer than two minutes turn Modbus/TCP off and then on again.
+
 ## Inverter Configuration
 **Important: If you have more than one inverter chained as Leader/Followers, each one must have a different device IDs.** The Device IDs will be configured in the Inverter Device ID List in Home Assistant. The RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge Leader with one or more Followers. The default Device ID is `1`. Each inverter must have a unique Device ID for Modbus/TCP. The SolarEdge monitoring platform still works if there are duplicate Device IDs, but modbus will not.
 
