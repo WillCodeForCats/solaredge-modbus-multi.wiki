@@ -46,6 +46,8 @@ Note that these inverters (like SE5000H) can also have Modbus/TCP enabled. To do
 2. Go to "Communications" menu, then "LAN setup", where there will be an option to enter port for Modbus/TCP.
 3. While you are there, if you have a multi-inverter configuration, check that Modbus IDs are set up correctly and no two identical Modbus IDs are used on the same RS485 interface. If you update Modbus IDs, ensure that inverter IDs are sequential and the master inverter has the ID of 1.
 
+**IMPORTANT: The integration must connect to the inverter within 2 minutes the first time you enable Modbus/TCP.** After this the port will remain open. If you wait longer than two minutes turn Modbus/TCP off and then on again.
+
 ## Integration Configuration
 
 In Home Assistant, add a new integration and search for "SolarEdge Modbus Multi".
