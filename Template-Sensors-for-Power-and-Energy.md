@@ -1,10 +1,8 @@
 # Background
 
-In Solaredge systems consisting of batteries and meters, the raw values reported by these sensors does not align exactly with useful metrics, such as load consumption, solar generation, etc. These must be calculated from the raw values with templated sensors, however, these sensors will be different depending on the exact system configuration. This page captures the necessary background and template sensor configurations for various configurations in order to populate a [Tesla Style Power Card](https://github.com/reptilex/tesla-style-solar-power-card)
+In Solaredge systems consisting of batteries and meters, the raw values reported by these sensors do not align exactly with useful metrics, such as load consumption, solar generation, etc. These must be calculated from the raw values with templated sensors, however, these sensors will be different depending on the exact system configuration. This page captures the necessary background and template sensor configurations for various configurations in order to populate a [Tesla Style Power Card](https://github.com/reptilex/tesla-style-solar-power-card) or the [default home energy dashboard](https://www.home-assistant.io/docs/energy/)
 
-Templated sensors should be entered in your configuration.yaml file, and the templates reloaded.
-
-Also see this forum post: https://community.home-assistant.io/t/solaredge-modbus-configuration-for-single-inverter-and-battery/464084
+Additional configuration should be entered in your `configuration.yaml` file, see [here for how to edit](https://www.home-assistant.io/docs/configuration/#editing-configurationyaml). 
 
 ## Single inverter, Single Import / Export meter
 The diagram shows the system components, and the sensors that we have available natively from the integration. Arrow indicates positive flow.
@@ -220,4 +218,100 @@ generation_to_grid_entity: sensor.power_pv_grid
 generation_to_house_entity: sensor.power_pv_load
 generation_to_battery_entity: sensor.power_pv_battery
 battery_to_house_entity: sensor.power_battery_load
+```
+
+## Configure home energy dashboard
+
+<img width="560" height="811" alt="home assistant energy dashboard" src="https://github.com/user-attachments/assets/88803376-0723-4d11-ba3e-c3e2f19ed3d5" />
+
+In addition to the power sensors defined above (measured in Watts), the energy dashboard also needs measures for accumulated energy (measured in kWh). Home assistant computes these using the built-in Riemann sum integral integration. Add the following to your `configuration.yaml`:
+
+```
+sensor:
+  # PV Energy Sensors
+  - platform: integration
+    source: sensor.power_battery_charging
+    name: "Energy - Battery Charging"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_battery_discharging
+    name: "Energy - Battery Discharging"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_grid_import
+    name: "Energy - Grid Import"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_grid_export
+    name: "Energy - Grid Export"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_solar_generation
+    name: "Energy - Solar Generation"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_consumption
+    name: "Energy - Consumption"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_pv_load
+    name: "Energy - PV - Load"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_pv_grid
+    name: "Energy - PV - Grid"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_grid_load
+    name: "Energy - Grid - Load"
+    unit_prefix: k
+    round: 2
+    method: left
+  
+# Skip the battery measures if no battery is installed.
+
+  - platform: integration
+    source: sensor.power_pv_battery
+    name: "Energy - PV - Battery"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_grid_battery
+    name: "Energy - Grid - Battery"
+    unit_prefix: k
+    round: 2
+    method: left
+
+  - platform: integration
+    source: sensor.power_battery_load
+    name: "Energy - Battery - Load"
+    unit_prefix: k
+    round: 2
+    method: left
 ```
