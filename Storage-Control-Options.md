@@ -1,5 +1,7 @@
 The caveates listed for [Power control options](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Power-Control-Options-%E2%80%90-Configuration) also apply here.
 
+# Options available
+
 ## Storage Control Mode
 
 * **Disabled**
@@ -33,3 +35,7 @@ Maximum charge rate for battery. E.g. set to 0 to stop charging.
 ## [Backup Reserve](https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/79175134/b41c83e3-a33e-47b7-b38e-7df59ca3773d)
 
 TODO: Document in detail
+
+# Example configuration
+
+[This issue](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/912) lists some example configurations.  
