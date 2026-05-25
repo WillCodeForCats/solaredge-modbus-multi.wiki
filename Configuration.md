@@ -14,6 +14,15 @@ This only needs to be done on the Leader (or single) inverter with the IP networ
 
 **IMPORTANT: The integration must connect to the inverter within 2 minutes the first time you enable Modbus/TCP.** After this the port will remain open. If you wait longer than two minutes turn Modbus/TCP off and then on again.
 
+## Network Security
+
+Modbus/TCP has no built-in authentication or encryption. **All communication with the inverter is plaintext and unauthenticated.** Anyone with TCP access to the inverter's Modbus port can read register data or send control commands — including power limits, storage modes, and site limits.
+
+**Required:** The inverter's Modbus port should be firewalled so only the Home Assistant host can reach it. Do not expose the Modbus port to an untrusted network segment.
+
+Enabling Power Control Options (storage control, site limit control) on an inverter reachable by untrusted hosts is a safety risk.
+
+
 ## Inverter Configuration
 **Important: If you have more than one inverter chained as Leader/Followers, each one must have a different device IDs.** The Device IDs will be configured in the Inverter Device ID List in Home Assistant. The RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge Leader with one or more Followers. The default Device ID is `1`. Each inverter must have a unique Device ID for Modbus/TCP. The SolarEdge monitoring platform still works if there are duplicate Device IDs, but modbus will not.
 
