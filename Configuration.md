@@ -1,5 +1,3 @@
-_This documentation has been updated for Release v3.0.0 which supports a list of Device IDs._
-
 **Important: If you have more than one inverter chained as Leader/Followers, each one must have a different device IDs.** The Device IDs will be configured in the Inverter Device ID List in Home Assistant. The RS485 bus can be used for your inverter chain is on as long as it's configured as SolarEdge Leader with one or more Followers. The default Device ID is `1`. Each inverter must have a unique Device ID for Modbus/TCP. The SolarEdge monitoring platform still works if there are duplicate Device IDs, but modbus will not.
 
 SolarEdge inverters only allows one Modbus/TCP connection at a time. Additional TCP connection attempts will result in a "connection refused" error. This integration polls by default and is compatible with other polling-type connections. Other integrations that open an exclusive connection must be disabled or removed. 
