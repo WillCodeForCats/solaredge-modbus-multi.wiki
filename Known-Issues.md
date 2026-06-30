@@ -1,3 +1,12 @@
+### Inverter stops responding after firmware update
+SolarEdge inverters may stop responding to connections after the inverter firmware is updated. Updates can be pushed automatically by SolarEdge, making it appear there is no reason for the connection error that was working normally before.
+
+To fix this turn modbus off, save the setting, then turn it back on in the inverter. To disable it follow the steps for enabling Modbus/TCP:
+
+https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Configuration#enabling-modbustcp
+
+And change the setting to "Disabled".
+
 ### Timeouts with Keep Modbus Connection Open Option
 Using the "Keep Modbus Connection Open" option may cause timeout errors with the inverter over time.
 
