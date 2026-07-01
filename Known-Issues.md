@@ -7,6 +7,16 @@ https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Configuration#ena
 
 And change the setting to "Disabled".
 
+Or an alternative method without accessing setapp:
+
+1. Disable the hub in HA
+2. Put the invertor P-I-O switch to the Off state 
+3. Disconnected power by switching the circuit breaker off
+4. Wait 20 sec
+5. Put circuit breaker back on
+6. Put the invertor P-I-O switch back to on 
+7. Activate the hub in HA again
+
 ### Timeouts with Keep Modbus Connection Open Option
 Using the "Keep Modbus Connection Open" option may cause timeout errors with the inverter over time.
 
