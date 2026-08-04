@@ -88,6 +88,8 @@ After setting up the integration, you can configure it by clicking on the "confi
 Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
 
 ### Keep Modbus Connection Open
+**Depreciated: the Keep Modbus Connection Open option will be removed in Release v4.0.0**
+
 When enabled, this option will tell the integration to try and hold the connection to the inverter open at all times. The default is to close the connection after a polling cycle completes (recommended).
 
 ### Auto-Detect Meters
@@ -145,9 +147,9 @@ This option enables commands related to export sites limits and production site 
 
 The `solaredge-modbus-multi` supports some settings in `configuration.yaml` for advanced users.
 
-**Changing these settings is not supported.** The defaults work for a majority of cases. If you have problems after changing these settings you will be asked to remove them from your config.
+**Depreciated: the `modbus` YAML section will be removed in Release v4.0.0**
 
-These are the options available for YAML configuration with default values:
+These options are available for YAML configuration (default values shown below):
 ```
 solaredge_modbus_multi:
   retry:
@@ -171,4 +173,4 @@ solaredge_modbus_multi:
     limit: 15
 ```
 
-These settings could be changed in `config.py` but placing them in YAML config allows changes to be persistent across updates. These settings are not in the configuration options UI because changing these (intentionally or accidentally) can easily cause undesirable results.
+These settings could be changed in `config.py` but placing them in YAML config allows changes to be persistent across updates. These settings are not in the configuration options UI because they can cause undesirable results. Setting `time` and/or `ratio` too high will result in extreme polling delays.
