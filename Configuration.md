@@ -147,20 +147,13 @@ This option enables commands related to export sites limits and production site 
 
 The `solaredge-modbus-multi` supports some settings in `configuration.yaml` for advanced users.
 
-**Depreciated: the `modbus` YAML section will be removed in Release v4.0.0**
-
 These options are available for YAML configuration (default values shown below):
 ```
 solaredge_modbus_multi:
   retry:
-    time: 800  # First attempt in milliseconds.
-    ratio: 3  # Time multiplier between each attempt.
-    limit: 5  # Number of attempts before failing.
-  modbus:
-    timeout: 3  # Timeout for a request, in seconds.
-    retries: 3  # Max number of retries per request.
-    reconnect_delay: 0.0   # Minimum in seconds.milliseconds before reconnecting.
-    reconnect_delay_max: 3.0  # Maximum in seconds.milliseconds before reconnecting.
+    time: 1000  # First attempt in milliseconds.
+    ratio: 2  # Time multiplier between each attempt.
+    limit: 6  # Number of attempts before failing.
 ```
 
 For example, if you want to change the retry logic to retry up to 15 times at a fixed interval of 10 seconds (up to 2.5 minutes before changing to unavailable state) you would use settings like this:
