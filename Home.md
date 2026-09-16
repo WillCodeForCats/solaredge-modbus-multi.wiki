@@ -18,7 +18,8 @@ After rebooting Home Assistant, this integration can be configured through the i
 ## Major Features
 * Inverter support for 1 to 32 SolarEdge inverters.
 * Meter support for 1 to 3 meters per inverter.
-* Battery support for 1 to 3 batteries per inverter.
+* Battery support for 1 to 3 batteries per inverter (SolarEdge proprietary).
+* SunSpec DER Battery reporting (SunSpec model 713).
 * Automatically detects meters and batteries.
 * Supports site limit and storage controls.
 * Supports Three Phase Inverters with Synergy Technology.
