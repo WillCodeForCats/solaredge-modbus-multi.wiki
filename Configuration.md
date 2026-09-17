@@ -78,11 +78,11 @@ Meters will be automatically detected by default. If you want to enable battery 
 **Important: SolarEdge inverters only allows one Modbus/TCP connection at a time.** Other integrations that connect to the same inverter using Modbus/TCP must be disabled or removed. Additional TCP connection attempts will result in a "connection refused" error. You can use multiple instances of `solaredge-modbus-multi` as long as the *Close Connection After Polling* option is enabled. You can also use a modbus proxy (this integration has not been tested with proxies).
 
 ## Integration Configuration Options
-After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
+After setting up the integration, you can configure it by clicking on the gear icon "configure" button on your integrations panel for the hub:
 
-<img width="847" alt="Screenshot 2023-07-01 at 8 34 55 PM" src="https://github.com/WillCodeForCats/solaredge-modbus-multi/assets/48533968/76081e39-d0c0-412b-b928-ecf0b1d21684">
+<img width="791" height="513" alt="Screenshot 2026-09-17 at 10 29 03" src="https://github.com/user-attachments/assets/359c1b9a-d608-4390-9e5b-09e5fb7710b6" />
 
-<img width="417" alt="Screenshot 2024-08-28 at 10 37 53" src="https://github.com/user-attachments/assets/890e7e58-68ae-444a-b0de-07ce8a1a350e">
+<img width="582" height="830" alt="Screenshot 2026-09-17 at 10 27 31" src="https://github.com/user-attachments/assets/5deecc67-778a-4ae9-8480-b653d3eb6538" />
 
 ### Polling Frequency
 Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
@@ -107,8 +107,13 @@ This option allows enabling storage controls and site limit controls.
 
 Warning: The Power Control Options can violate utility agreements, alter your utility billing (i.e increase your bills if used improperly), may require special equipment to be installed (such as meters), and overwrite provisioning by SolarEdge or your installer. Use at your own risk!
 
+### Modbus Request Timeout
+This configures the amount of time the integration will wait for a response from the inverter after sending a request.
+
+Default: 3 seconds.
+
 ### Inverter Command Delay
-After sending a command the integration will wait the configured number of seconds before trying to read data from the inverter. Some inverters will refuse reads while processing a command , which will cause entities to become unavailable, or may return bad data while processing a command.
+After sending a command the integration will space the next request (reads or writes) to the inverter by the configured number of seconds. Some inverters may refuse reads or return bad data while processing a command.
 
 Default: 0 seconds.
 
