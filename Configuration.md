@@ -95,9 +95,11 @@ When enabled, this option will tell the integration to close the connection afte
 Automatically look for and add meter devices on start up. Default is enabled.
 
 ### Auto-Detect Batteries
-Automatically look for and add battery devices on start up. Default is disabled.
+Automatically look for and add battery devices on start up. It enabled both the SolarEdge proprietary battery data and the SunSpec DER battery standard (Model 713). Default is disabled.
 
-Battery registers are not officially supported by SolarEdge. If you enable this and your batteries aren't detected, read [Known Issues: Not All Inverters Support Battery Data](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#not-all-inverters-support-battery-data)
+The proprietary battery registers are not officially supported by SolarEdge. If you enable this and your batteries aren't detected, read [Known Issues: Not All Inverters Support Battery Data](https://github.com/WillCodeForCats/solaredge-modbus-multi/wiki/Known-Issues#not-all-inverters-support-battery-data)
+
+DER Battery (SunSpec Model 713) reporting appears to be available on most inverters as a standard. However, it only provides one SOC value per inverter. If you have multiple batteries they will be aggregated into a single SOC reading instead of per-battery readings. SolarEdge does not provide any other data besides SOC through this method. If your inverter does not have a battery it will always report a value of 0% for SOC.
 
 ### Auto-Detect Additional Entities
 This option tries to detect support for Dynamic Power Control and Grid Control settings on the inverters.
