@@ -75,7 +75,7 @@ If you only have one inverter, leave it at the default setting of `1`. Otherwise
 
 Meters will be automatically detected by default. If you want to enable battery auto-detection, configure the integration after adding it (see Integration Configuration Options).
 
-**Important: SolarEdge inverters only allows one Modbus/TCP connection at a time.** Other integrations that connect to the same inverter using Modbus/TCP must be disabled or removed. Additional TCP connection attempts will result in a "connection refused" error. You can use multiple instances of `solaredge-modbus-multi` as long as the *Keep Modbus Connection Open* option is disabled.
+**Important: SolarEdge inverters only allows one Modbus/TCP connection at a time.** Other integrations that connect to the same inverter using Modbus/TCP must be disabled or removed. Additional TCP connection attempts will result in a "connection refused" error. You can use multiple instances of `solaredge-modbus-multi` as long as the *Close Connection After Polling* option is enabled. You can also use a modbus proxy (this integration has not been tested with proxies).
 
 ## Integration Configuration Options
 After setting up the integration, you can configure it by clicking on the "configure" button on your integrations panel:
@@ -87,10 +87,9 @@ After setting up the integration, you can configure it by clicking on the "confi
 ### Polling Frequency
 Default 300 seconds (5 minutes). This option changes how often the inverters are polled for updates.
 
-### Keep Modbus Connection Open
-**Depreciated: the Keep Modbus Connection Open option will be removed in Release v4.0.0**
+### Close Connection After Polling
 
-When enabled, this option will tell the integration to try and hold the connection to the inverter open at all times. The default is to close the connection after a polling cycle completes (recommended).
+When enabled, this option will tell the integration to close the connection after each successful polling cycle. The default (disabled) is to let the modbus-connection library handle closing and/or reopening the connection when polling cycle completes.
 
 ### Auto-Detect Meters
 Automatically look for and add meter devices on start up. Default is enabled.
