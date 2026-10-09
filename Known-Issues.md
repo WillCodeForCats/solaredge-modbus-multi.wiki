@@ -94,7 +94,7 @@ Users have reported using an Integration helper (Riemann sum integral sensor) to
 References:
 * [Issue #118](https://github.com/WillCodeForCats/solaredge-modbus-multi/issues/118) and [Pull Request #122](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/122)
 * [Discussion #175](https://github.com/WillCodeForCats/solaredge-modbus-multi/discussions/175) and [Pull Request #177](https://github.com/WillCodeForCats/solaredge-modbus-multi/pull/177)
-* SolarEdge Monitoring Server API, Page 30: https://www.solaredge.com/sites/default/files/se_monitoring_api.pdf
+* SolarEdge Monitoring Server API, Page 31 Disclaimer 1: https://github.com/WillCodeForCats/solaredge-modbus-multi/blob/main/doc/se_monitoring_api.pdf
 
 If battery energy values go backwards (current poll value is less than previous polled value), the warning messages `Battery Import Energy went backwards` or `Battery Export Energy went backwards` will be logged.
 
