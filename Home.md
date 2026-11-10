@@ -30,7 +30,7 @@ After rebooting Home Assistant, this integration can be configured through the i
 * Supports status and error reporting sensors.
 * User friendly: Config Flow, Options, Repair Issues, and Reconfiguration.
 
-## More Features
+### More Features
 * Complete device and entity category support in Home Assistant.
 * Supports the Energy Dashboard and Long Term Statistics.
 * Robust error handling and polling cycle handling.
@@ -42,3 +42,28 @@ After rebooting Home Assistant, this integration can be configured through the i
 * Sensors with units VA, var, VAh, and varh are considered advanced types, disabled by default to avoid sensor clutter.
 * Validates sensors based on SunSpec model.
 * Uses a current version of pymodbus.
+
+## Removal
+  This integration follows standard integration removal. No extra steps are required.
+
+### Remove the integration entries
+  1. In Home Assistant, go to **Settings** → **Devices & services** and select **SolarEdge Modbus Multi**.
+  2. Next to the entry, select the three-dot menu and then **Delete**.
+  3. Repeat for each entry if you have more than one.
+
+### Remove the integration files
+Delete all integration entries first. Marketplace will not uninstall an integration that still has entries, including ignored ones.
+  
+If you installed with Marketplace (Home Assistant 2026.11 and later), go to **Settings** → **Marketplace**, open **SolarEdge Modbus Multi**, and uninstall it. Home Assistant shows a repair asking you to restart; the integration is not fully removed until you do.
+
+If you installed with HACS (before Home Assistant 2026.11), open **HACS**, find **SolarEdge Modbus Multi**, select the three-dot menu, and then **Remove**.
+
+If you installed manually, delete the `solaredge_modbus_multi` folder from your `config/custom_components` folder.
+
+Restart Home Assistant after removing the files.
+
+### Things removal does not change
+  * Settings written to the inverter using power control or storage control options stay on the inverter. If you changed them, set them back to the
+  values you want before removing the integration.
+  * Long term statistics stay in the recorder database. You can remove them in **Developer tools** → **Statistics**.
+  * Automations, scripts, template sensors, and dashboards that use this integration's entities are not changed. Update or remove them yourself.
